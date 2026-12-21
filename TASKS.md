@@ -226,7 +226,9 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
     fail-on setting. tests/test_action.py; CI job 'action' runs it from the checkout.
 - [ ] T412: Optional: a live analyst (arm V6) on a ZeroGPU Space; recorded runs otherwise.
 - [ ] T413: The environment of B3 with unit tests. No training here.
-- [ ] T414: The agent skill.
+- [x] T414: The agent skill.
+  Status: skills/addsup/SKILL.md; tests/test_skill.py parses every command in it with
+    the CLI parser.
 
 ## M5 The linker (Study 2)
 

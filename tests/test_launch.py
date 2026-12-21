@@ -5,13 +5,14 @@ from __future__ import annotations
 import importlib.util
 import re
 from pathlib import Path
+from types import ModuleType
 
 from addsup.records import write_record
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _sheet_module():  # type: ignore[no-untyped-def]
+def _sheet_module() -> ModuleType:
     spec = importlib.util.spec_from_file_location("facts_sheet", ROOT / "scripts/facts_sheet.py")
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)

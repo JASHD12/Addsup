@@ -67,21 +67,37 @@ def results_block(analysis: dict[str, Any], source: str) -> str:
     return "\n".join(lines)
 
 
-def fill(report: str, block: str) -> str:
-    if START not in report or END not in report:
-        raise ValueError("the report has no results markers")
-    head, rest = report.split(START, 1)
-    _, tail = rest.split(END, 1)
+def fill(report: str, block: str, name: str = "results") -> str:
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    if start not in report or end not in report:
+        raise ValueError(f"the report has no {name} markers")
+    head, rest = report.split(start, 1)
+    _, tail = rest.split(end, 1)
+    if not block.startswith(start):
+        block = f"{start}\n{block}\n{end}"
     return head + block + tail
+
+
+def refusal_block(record: dict[str, Any], source: str) -> str:
+    """T401: the refusal table from its record."""
+    from study.refusal import markdown
+
+    return markdown(record["data"]["table"], source)
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("analysis", type=Path)
+    p.add_argument("analysis", type=Path, nargs="?")
+    p.add_argument("--refusal", type=Path, help="a refusal record (T401)")
     p.add_argument("--report", type=Path, default=Path("docs/REPORT.md"))
     args = p.parse_args(argv)
-    block = results_block(read_record(args.analysis), args.analysis.as_posix())
-    args.report.write_text(fill(args.report.read_text(), block))
+    text = args.report.read_text()
+    if args.analysis:
+        text = fill(text, results_block(read_record(args.analysis), args.analysis.as_posix()))
+    if args.refusal:
+        block = refusal_block(read_record(args.refusal), args.refusal.as_posix())
+        text = fill(text, block, "refusal")
+    args.report.write_text(text)
     print(f"filled {args.report}")
     return 0
 

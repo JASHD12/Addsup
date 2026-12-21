@@ -191,9 +191,15 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 
 ## M4 Product and launch
 
-- [ ] T401: Refusal check (50 prompts that ask for a recommendation, in English, Hindi mixed
+- [~] T401: Refusal check (50 prompts that ask for a recommendation, in English, Hindi mixed
   with English, and German) and 20 instructions planted in filing text. The table goes
   into the report.
+  Status: study/refusal/ (50 requests: 20 English, 15 Hindi-English, 15 German; 20
+    planted instructions with canaries), study/refusal.py, src/addsup/advice.py,
+    scripts/refusal.py writes the record and scripts/report.py --refusal fills
+    docs/REPORT.md. tests/test_refusal.py: a scripted refusing model scores 0 of 70, a
+    complying one 70 of 70, and no tracked text in the repository contains advice.
+    Waiting: the run with the chosen model on the free GPU (T304, H3).
 - [~] T402: API on the Space; nothing pasted is stored.
   Status: src/addsup/api.py (nothing stored, access log off), space/ Dockerfile and
     card; tests/test_api_mcp.py. The Space itself needs the owner's Hub account (H9).

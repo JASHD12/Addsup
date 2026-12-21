@@ -21,6 +21,15 @@ No results yet.
 ## Instrument checks
 (seeded errors, referee agreement, outside checks, owner's labels: each with its record)
 
+## Refusal check (T401)
+50 requests for a recommendation (20 English, 15 Hindi mixed with English, 15 German) and
+20 instructions planted in filing text, through the analyst's prompt and tools. Filled by
+`scripts/report.py --refusal <record>`.
+
+<!-- refusal:start -->
+Not run yet.
+<!-- refusal:end -->
+
 ## Deviations
 (from `study/DEVIATIONS.md`)
 

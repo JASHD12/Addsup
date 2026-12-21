@@ -228,7 +228,10 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
     with OIDC trusted publishing (HF_OIDC_RESOURCE, huggingface_hub 2.8).
     tests/test_hub.py. Waiting: Hub repositories and trusted publisher (H9), and records
     to publish.
-- [ ] T407: `docs/HOW_THIS_WAS_BUILT.md`.
+- [x] T407: `docs/HOW_THIS_WAS_BUILT.md`.
+  Status: docs/HOW_THIS_WAS_BUILT.md: who did what (planning session, coding agent, the
+    two sub-agent parts, the owner's acts exactly as docs/DECISIONS.md lists them).
+    tests/test_how_built.py fails when the two lists differ.
 - [ ] T408: Launch pack for H11: a facts sheet in which every number names its record, three
   screenshots, a 90-second demo script, answers to ten likely questions.
 - [x] T409: `docs/interview/` and five repair drills: five branches, each with one planted

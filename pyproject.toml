@@ -20,6 +20,10 @@ api = [
 mcp = [
     "mcp==2.4.0",
 ]
+env = [
+    "openenv==1.1.0",
+    "uvicorn>=0.31",
+]
 
 [project.scripts]
 addsup = "addsup.cli:main"
@@ -71,6 +75,11 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 python_version = "3.12"
 strict = true
 files = ["src", "tests", "scripts", "study", "gpu", "referee"]
+
+[[tool.mypy.overrides]]
+# Optional extra (T413), not installed in development: the adapter is tested with stand-ins.
+module = ["openenv", "openenv.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "referee/tests"]

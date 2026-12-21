@@ -225,7 +225,12 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
     src/addsup/action.py: job summary, ::error at the line of each contradicted number,
     fail-on setting. tests/test_action.py; CI job 'action' runs it from the checkout.
 - [ ] T412: Optional: a live analyst (arm V6) on a ZeroGPU Space; recorded runs otherwise.
-- [ ] T413: The environment of B3 with unit tests. No training here.
+- [x] T413: The environment of B3 with unit tests. No training here.
+  Status: src/addsup/env/: CheckerEnv for TRL 1.20 environment_factory (tools as public
+    methods, submit_answer, get_reward = (verified - contradicted) / max(stated,
+    required), 0 if a required figure is missing), refuses study companies (rule 11);
+    OpenEnv 1.1.0 server in openenv_app.py and space/env/. tests/test_env.py (12). The
+    Space needs the owner (H9).
 - [x] T414: The agent skill.
   Status: skills/addsup/SKILL.md; tests/test_skill.py parses every command in it with
     the CLI parser.

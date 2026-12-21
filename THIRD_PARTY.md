@@ -27,6 +27,8 @@ get a line here (project, path, commit, licence).
 | `numaudit` | MIT | Seeded-error comparison (T108) |
 | Ettin encoders | MIT | Base of the linker (M5) |
 | forecast-arena, datapilot (owner's own) | MIT | Reuse listed in the plan, B4 |
+| `openenv` 1.1.0 | BSD-3-Clause | Optional extra `env`: OpenEnv server of the checker environment (T413); no code copied |
+| TRL `environment_factory` contract | Apache-2.0 | Interface only, read from trl 1.20.0; TRL is not a dependency |
 
 ## Not used
 

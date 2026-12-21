@@ -64,6 +64,9 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/addsup"]
 
+[tool.hatch.build.targets.sdist]
+include = ["src/addsup", "README.md", "LICENSE", "THIRD_PARTY.md", "pyproject.toml"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

@@ -29,6 +29,28 @@ names it.
 - Task list: `TASKS.md`; items waiting for the owner: `HUMAN_TODO.md`
 - Related work: `docs/RELATED_WORK.md`
 
+## Start in 60 seconds
+
+Nothing to set up: the `demo` snapshot holds three invented companies, so these commands
+run offline. Real companies need a snapshot of SEC data (`scripts/snapshot.py`).
+
+```bash
+uvx addsup history EXMP eps_diluted FY2024 --snapshot demo
+```
+
+shows every filed version of one figure, with the filing it came from. Check a text:
+
+```bash
+uvx addsup verify --snapshot demo --file examples/demo.md
+```
+
+(`examples/demo.md` is in this repository.) Each number gets `verified`, `contradicted` or
+`not_checkable`, with the filing it was checked against. The same checker runs as an MCP
+server (`uvx addsup mcp`), as an HTTP API (`pip install "addsup[api]"`), as a GitHub Action
+(`action/README.md`) and as an agent skill (`skills/addsup/SKILL.md`).
+
+<!-- mcp-name: io.github.jashd12/addsup -->
+
 ## Development
 
 ```bash

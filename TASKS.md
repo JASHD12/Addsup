@@ -214,7 +214,12 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
   Status: src/addsup/mcp_server.py (5 read-only tools, stdio and stateless HTTP),
     server.json, conformance suite and Inspector CLI in CI. Registry listing needs the
     owner (H18).
-- [ ] T405: Package release through trusted publishing; README with a 60-second start.
+- [~] T405: Package release through trusted publishing; README with a 60-second start.
+  Status: release.yml (tag = version check, full checks, uv build, smoke test of the
+    wheel in a clean venv, licence screen, PyPI trusted publishing in environment
+    'pypi'); README 'Start in 60 seconds' with the mcp-name line; scripts/licences.py.
+    tests/test_release.py runs the README commands. Waiting: PyPI project and trusted
+    publisher (H9).
 - [ ] T406: Hub: data set with records, labels, traces and an evaluation results file; model
   and Space cards; publishing from CI without stored keys.
 - [ ] T407: `docs/HOW_THIS_WAS_BUILT.md`.

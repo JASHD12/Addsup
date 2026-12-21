@@ -9,6 +9,21 @@ items itself. "You" means the owner.
 Items the agent is blocked on today, newest first. The owner moves an item to "Done" with
 the date.
 
+- H9 and H3, PyPI (T405): create the PyPI project `addsup`, add a trusted publisher for
+  `jashd12/addsup`, workflow `release.yml`, environment `pypi`, and create that
+  environment in the repository settings. Then a release is: set the version in
+  `pyproject.toml` and `src/addsup/__init__.py`, push the tag `vX.Y.Z`. The agent never
+  pushes a release tag.
+- H18, MCP registry (T404): before publishing `server.json`, check its `$schema` URL and
+  fields against the registry's current documentation (the agent could not reach it), and
+  publish with your own GitHub login (`mcp-publisher login github`).
+- H9, Hub (T402, T406, T413): Space for the API and site (`space/`), Space for the
+  environment (`space/env/`), and the data set and model repositories. Nothing is pushed
+  to the Hub by the agent.
+- Reuse of forecast-arena and datapilot (plan B4): this session's GitHub access covers
+  only `jashd12/addsup`, so the agent could not read them. Add them to the session if the
+  reuse should happen; otherwise the parts were written fresh.
+
 - T110 provenance: the referee was written by a sub-agent of the coding session, not in a
   separate session. It was told to read `docs/DESIGN.md` only and never `src/` or
   `tests/`; it reports that it opened neither, but one `git status` showed it some file

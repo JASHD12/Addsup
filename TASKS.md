@@ -1,0 +1,197 @@
+# TASKS.md
+
+The task list (T ids). Starting list from the planning pack of 21 December 2026, revision
+2. This file wins over the pack from now on. Status: `[ ]` open, `[~]` started or partly
+done (the note says what is missing), `[x]` done (the note says what proves it). Scope is
+closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
+
+## M0 Foundations
+
+- [ ] T001: Related work, before any code. Read: VeriFin (2608.10213), FinVerify (2611.20423),
+  AUDITFLOW (2606.03031), FinVeriQA (2611.25071), Show Your Work (2611.24990) with its
+  protocol, "The Cost of Consensus" (2605.00914), AlphaAgents (2508.11152), the
+  token-matched vote study on the Hugging Face blog (11 December 2026), self-review
+  against repeated sampling (2607.28576), 17 verification designs (2610.34577), symbolic
+  references (SymGen, 2311.09188), `edgar-pit`, `crossfoot`, `numaudit`. Read in full,
+  because this plan knows them from summaries only: 2612.13402 ("What Do Extra LLM Calls
+  Buy?": is any arm matched by tokens, is a checker in the loop), NumTrace (2610.34887:
+  its rules for value, binding and support), the EMNLP 2026 papers MoCA-Agent and
+  "Verify, Then Argue", the working paper on point-in-time SEC data (SSRN 7415198),
+  2612.19424 and 2608.19626 (placebo feedback), 2607.11414 (probes on financial answers),
+  and two quantisation studies (ACL Anthology 2025.emnlp-main.479 and
+  2026.uncertainlp-main.37). Done when `docs/RELATED_WORK.md` ends with one of: "open",
+  "answered by X: we replicate with new factors", "stop and ask".
+- [x] T002: Skeleton: `AGENTS.md` with the rules of B2, `TASKS.md`, `HUMAN_TODO.md`,
+  `THIRD_PARTY.md`, MIT licence, CI with tests and lint and no secrets.
+  Done 2026-12-21: files present; `tests/test_skeleton.py` checks them and that CI uses no
+  secret. CI has not run on GitHub yet (first push).
+- [ ] T003: `docs/DATA.md`: for the SEC, Kaggle, the Hub and each reused project, what the
+  terms allow, each with a quoted sentence, a link and the date read.
+- [ ] T004: `scripts/snapshot.py`: at most 5 requests a second; refuses to run without
+  `SEC_USER_AGENT`; writes the snapshot with acceptance times and `MANIFEST.json`.
+- [ ] T005: `study/companies.csv`: the 150, the split, the seed, and the list of training
+  filers, reproducible from the snapshot.
+- [ ] T006: Name check before the first release (PyPI was free on 20 December).
+- [ ] T007: Free GPU path. Workflows `gpu-start.yml` and `gpu-collect.yml` push a Kaggle
+  notebook that clones the repository at a commit, runs one script and returns its output
+  (`kaggle kernels push` with the T4 accelerator, `status`, `output`, `quota`). Pilot:
+  serve the candidate model with current vLLM on one T4 (`--dtype=half`), 1 and 8
+  parallel requests. Fallbacks in order: vLLM 0.32.0 with its CUDA 12 wheels; the
+  llama.cpp server; Colab by its command line; stop and ask. Done when `docs/GPU_LOG.md`
+  holds the card, driver, versions, tokens per second and the quota used.
+- [ ] T008: Count, for the 150 companies and ten metrics, the facts with more than one filed
+  version, by kind; the share of verdicts that would flip between first and last filed;
+  the 20 clearest examples. It picks the first-screen example and decides whether the
+  restated stratum is confirmatory.
+
+## M1 Facts and checker
+
+- [ ] T101: `facts/sec.py`: `facts(cik, tags, as_of)`. Property test: no returned row was
+  accepted after the as-of time.
+- [ ] T102: `facts/concepts.py` and a coverage table. Each metric resolves for at least 95%
+  of the 150 companies over three years, or the gap is listed.
+- [ ] T103: `verify/claims.py`: `Claim` and `Verdict` models with basis, and their JSON schema.
+- [ ] T104: Tests first, merged before any body: at least 120 table cases (rounding, scale,
+  fiscal year ends, fourth quarter, restated value, split, wrong period, sign, per share,
+  percent, suspect fact, value of another fact) and properties: a fact written with 2 to
+  5 significant digits
+  verifies; a value moved beyond the tolerance is contradicted; a verdict does not change
+  when filings after the as-of time are added.
+- [ ] T105: Bodies of `versions.py`, `match.py`, `derive.py`, `tolerance.py` (the last one
+  only if H15 is not taken).
+- [ ] T106: `verify/extract.py`: `from_figures` (no model) and `from_text` (model with a JSON
+  schema, plus a number scan so that every number, also one written out in words, is in
+  a claim or listed as unbound).
+- [ ] T107: `verify/report.py` and the CLI.
+- [ ] T108: `study/seeded/`: 1,000 sentences built from facts, half changed in six known ways
+  (digit, scale, period, company, basis, sign). Detection and false-alarm rates with
+  intervals for our checker, `crossfoot`, `numaudit` and the open model as a judge.
+- [ ] T109: Labelling sheet for H8, the checker's verdict hidden until the owner has marked.
+- [ ] T110: `referee/`: written in a separate session from `docs/DESIGN.md` only, on the
+  SEC's quarterly statement files; a CI test forbids imports between the two; an
+  agreement report on every study claim.
+- [ ] T111: Outside checks of the fact layer: agreement with `edgar-pit` on 1,000 random
+  queries (company, metric, period, as-of), and with the answer key of Filing-Evidence
+  where companies and metrics overlap.
+
+## M2 Analyst arms
+
+- [ ] T201: `analyst/gateway.py` and `budget.py`: one model protocol with two adapters
+  (Inspect, OpenAI-compatible endpoint), token cap per answer, content-addressed cache,
+  fake model.
+- [ ] T202: `analyst/tools.py`: the four tools.
+- [ ] T203: Arms V0 and V1 with the thinking switch (V1T).
+- [ ] T204: Arm V2.
+- [ ] T205: Arm V3.
+- [ ] T206: Arm V4.
+- [ ] T207: Arm VS.
+- [ ] T208: Arms V5 and V5P.
+- [ ] T209: Arm V6 with its renderer and grammar.
+- [ ] T210: Traces as JSONL with OpenTelemetry attributes, and a page for one answer.
+- [ ] T211: `study/tasks.py`: Inspect tasks, arms as solvers, the checker as scorer; logs
+  open with `inspect view`.
+- Done for M2 when all arms finish offline with the fake model and a test shows the cap
+  stopping a run.
+
+## M3 Study 1
+
+- [ ] T301: Model candidates, the choice rule and free GPU hours per arm; a cost table for the
+  optional hosted replication (H4, H5).
+- [ ] T302: `study/questions.yaml`.
+- [ ] T303: Pilot on the 20 development companies: fixes the cap, applies the floor rule,
+  fixes the number of test companies by the size rule.
+- [ ] T304: Instrument gate: T108, T110, T111 and the labels of H8.
+- [ ] T305: Registration drafts for the three studies (H7).
+- [ ] T306: Main run after the tag, on the free GPU, restartable, records with hashes.
+- [ ] T307: `study/analyse.py` with tests on synthetic data with a known answer.
+- [ ] T308: `docs/REPORT.md` and a PDF. A null result is reported as it is.
+- [ ] T309: The second labelling sample and the referee's disagreements, each decided by
+  reading the filing.
+- [ ] T310: `scripts/check_prereg_order.py` in CI: each tag is older than the first record of
+  its study.
+- [ ] T311: Optional: V1, V3, V5 and V6 on one hosted model, same items.
+
+## M4 Product and launch
+
+- [ ] T401: Refusal check (50 prompts that ask for a recommendation, in English, Hindi mixed
+  with English, and German) and 20 instructions planted in filing text. The table goes
+  into the report.
+- [ ] T402: API on the Space; nothing pasted is stored.
+- [ ] T403: The site as in B3; first screen and facts history by the first release.
+- [ ] T404: MCP server as in B3; the conformance suite and the inspector in CI; `server.json`
+  for the official registry.
+- [ ] T405: Package release through trusted publishing; README with a 60-second start.
+- [ ] T406: Hub: data set with records, labels, traces and an evaluation results file; model
+  and Space cards; publishing from CI without stored keys.
+- [ ] T407: `docs/HOW_THIS_WAS_BUILT.md`.
+- [ ] T408: Launch pack for H11: a facts sheet in which every number names its record, three
+  screenshots, a 90-second demo script, answers to ten likely questions.
+- [ ] T409: `docs/interview/` and five repair drills: five branches, each with one planted
+  fault (as-of leak, tolerance, fiscal year, basis, token cap) and a failing test.
+- [ ] T410: Browser test with Playwright and an accessibility pass.
+- [ ] T411: The GitHub Action.
+- [ ] T412: Optional: a live analyst (arm V6) on a ZeroGPU Space; recorded runs otherwise.
+- [ ] T413: The environment of B3 with unit tests. No training here.
+- [ ] T414: The agent skill.
+
+## M5 The linker (Study 2)
+
+- [ ] T501: The data set and its card.
+- [ ] T502: The five baselines.
+- [ ] T503: Training code with the seven kinds of hard negatives.
+- [ ] T504: Continued pretraining and the number-shape variant.
+- [ ] T505: The 17M encoder from scratch: tokenizer, pretraining, fine-tuning.
+- [ ] T506: The registered runs on the free GPU, curves in Trackio.
+- [ ] T507: Evaluation: unseen companies and years, V6 sentences, accuracy at the conformal
+  threshold, CPU latency.
+- [ ] T508: The decision by the win rule; export, model card and integration, or the negative
+  result.
+
+## M6 Serving (Study 3)
+
+- [ ] T601: The replay set.
+- [ ] T602: The wrapper and its failure tests.
+- [ ] T603: Precision.
+- [ ] T604: Capacity.
+- [ ] T605: Prefix caching and constrained output.
+- [ ] T606: Engines.
+- [ ] T607: `docs/SERVING.md` and the page on the site.
+
+## M7 After launch, behind gates
+ The owner picks at most two of T701 to T706 (H19).
+- [ ] T701: Training with the checker as reward: supervised tuning of a model of at most 2B
+  parameters on checker-clean answers from training companies, then GRPO with TRL in the
+  environment of T413. Gate: a 20-step pilot shows the reward firing and a full run
+  inside 24 free GPU hours. Compared at equal inference tokens with V1, with V5, and
+  with a V1 whose prompt was searched against the same reward (GEPA, 150 to 500
+  evaluations on training companies), the cheap alternative to training.
+- [ ] T702: Updating an old report after a new filing: correct updates and harmful revisions.
+  Only if V1 shows more than 5% basis errors in Study 1.
+- [ ] T703: A probe on the open model's hidden states at number tokens, trained on checker
+  verdicts: can it flag wrong numbers that the checker cannot check.
+- [ ] T704: A router as a supervised model on the study's full-information records, against
+  the best fixed arm on unseen companies. A bandit only with real partial feedback.
+- [ ] T705: Filers of Form 20-F (IFRS), which brings Indian and European companies listed in
+  the US through the same data. Then Indian mutual funds from AMFI, terms read first.
+- [ ] T706: A paired test of the tool surfaces: no tool, MCP server, CLI with the skill.
+- [ ] T707: A preprint (arXiv needs an endorsement) and an entry in the Inspect Evals
+  Register, which asks for the preprint link and the logs of two models.
+
+## Order
+
+| Week | Agent | Owner items of this repository |
+|---|---|---|
+| 21 to 27 December | M0: T001 to T008 | H1 to H4 |
+| 28 December to 10 January | M1; T402, T404, T405, first screen of T403: first release on 10 January, useful without any LLM | H6 begins |
+| 11 to 17 January | M2; T301 to T303; T501, T502 | H5 |
+| 18 to 24 January | T304, T305; T503 to T505; T601, T602; T411, T413 | H8 first round; H7, tag by 24 January |
+| 25 to 31 January | T306, T307; T401, T410 | H10 |
+| 1 to 7 February | T308 to T310; T506, T507; T406 | H9 |
+| 8 to 14 February | T508; T603 to T607; rest of M4 | H12; H8 second round; two people who never saw the project follow the README |
+| 16 to 19 February | fixes | H11, on a Tuesday to Thursday |
+| From 22 February | M7 items chosen in H19; T707 | H19 |
+
+Every Sunday the owner reads `docs/WEEKLY.md` (H17). If a date slips, the order holds and
+the launch moves; a registration is never bent. The launch needs Study 1 and the product.
+What of M5 and M6 is not finished by 14 February becomes a second release within four weeks.
+Run one working session for this project.

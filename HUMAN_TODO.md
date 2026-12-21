@@ -9,6 +9,13 @@ items itself. "You" means the owner.
 Items the agent is blocked on today, newest first. The owner moves an item to "Done" with
 the date.
 
+- T001, before tagging Study 1 (H7):
+  - Read arXiv 2611.04375, "LLM-Generated Investment Research Memos Need Validation". It
+    checks agent-written memos against filings, which is Study 1's outcome
+    (`docs/RELATED_WORK.md`, finding 8). Decide whether Study 1 stays as drafted, with
+    that paper cited as the nearest work.
+  - Open SSRN 7415198 in a browser; SSRN refuses the agent. Note whether it counts
+    verdicts that flip between first-filed and restated values (gap c).
 - Study 3 inputs (T603 to T606), before its main run: (a) the 4-bit AWQ checkpoint and
   the GGUF repository (16, 8, 5 and 4-bit files) of the Study 1 model, each at a pinned
   revision, or a decision that the agent picks and pins them; (b) the public hourly price

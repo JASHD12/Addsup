@@ -30,7 +30,9 @@ What blocks the most, in order:
 2. Kaggle's terms: the page renders only in a browser, so the quote for T003 is yours.
 3. The Kaggle account and token (H3). These start the free-GPU path (T007). After them
    come the model choice (H5) and the registrations (H7).
-4. Two decisions already in `HUMAN_TODO.md`: how the referee was written (T110), and the
+4. Read arXiv 2611.04375 before tagging Study 1. It checks agent-written memos against
+   filings, the nearest work found (T001, second pass). SSRN 7415198 needs a browser.
+5. Two decisions already in `HUMAN_TODO.md`: how the referee was written (T110), and the
    narrower claim for Study 2 (T001, finding 3).
 
 What the agent did not do: post anything, create accounts, change repository settings or

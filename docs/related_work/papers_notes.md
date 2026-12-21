@@ -255,3 +255,234 @@ Evidence: NumTrace (code read) stores the first-filed value in `original`, uses 
 
 **(d) Public dataset linking a number in a sentence to concept, period, unit and scale — PARTLY COVERED.**
 Evidence: HiFi-KPI (2025, public, CC BY 4.0) links ~5M numeric entities in filing paragraphs to iXBRL label + period start/end + currency/unit + value (no explicit scale field listed). FiNER-139 (2022) links sentence tokens to 139 XBRL concepts only. FinTagging (2025) links to the full US-GAAP taxonomy (concept only per abstract/README). NumTrace and Filing-Evidence gold rows carry concept/period/unit/scale (or value/scale/unit/period + evidence line) but are QA evaluation sets. NumTrace says not to train on it. FINSTRUCT does UK filings with nine structural fields. So the claim "not found" is **too strong**. Defensible novelty: sentence-level links that include scale explicitly; numbers in LLM-written analyses rather than filer text; and the masked-number ranking setup over (tag, period, unit) candidates. Cite HiFi-KPI and FiNER as the nearest prior datasets.
+
+---
+
+## T001 related-work pass 2: full texts (arXiv, ACL Anthology), 21 Dec 2026
+
+Access this pass: arxiv.org (abs pages + PDFs) and export.arxiv.org (API) and aclanthology.org reachable;
+**papers.ssrn.com refused** (HTTP 403, Elsevier/Cloudflare "Content Blocked ... automated script" page,
+for papers.cfm and Delivery.cfm, with and without a browser-like user agent). PDFs converted with
+`pdftotext` (poppler). Downloads were kept in the session's scratch space, not in the repository.
+Every quote below was checked as a verbatim substring of the pdftotext output (whitespace normalised;
+small caps such as "O NE RULER" render with spaces). Section names come from the paper's own headings.
+
+Gaps (RELATED_WORK.md, "The four gaps"):
+(a) one measure across design, training and serving, on written analyses with many numbers;
+(b) wrong numbers under quantisation (exact copying of filed numbers);
+(c) how often a verdict flips between first-filed and restated values;
+(d) public set linking a number in a sentence to concept, period, unit and scale.
+
+All nine listed arXiv ids exist and their titles match the names given in the plan (details below).
+
+---
+
+## 2612.13402 — What Do Extra LLM Calls Buy? A Break-Even Analysis of Voting, Discussion, and Cascades in Financial Numerical QA
+- First author Haoxuan Zhu (7 authors, Capital University of Economics and Business). v1 8 Dec 2026. **Full text read.**
+- Key questions answered:
+  - *Token-matched arms?* **No.** Arms run at their own cost and are compared in USD (API spend + priced error
+    rework). Vote = 3 calls, discussion = 3 agents x 2 rounds; Table 1 reports cost multiples vs single
+    (e.g. GLM vote 1.56x, discussion 3.66x). The only "matched" control is vote vs its own first draw.
+  - *Checker in the loop?* **No** revision loop with a checker. Agreement gates decide cascade escalation; an
+    offline operand-grounding gate (App. J, dev only) forces escalation, it does not feed back to the model.
+  - *Tasks:* FinQA (1,047 test) and TAT-QA (695 arithmetic); one number per answer, scored with tolerance
+    (L0 0.5% relative) against gold answers, not against filings/XBRL.
+  - *Training or serving varied?* **Neither.** Five API models at minimum reasoning setting. (An L2 logistic
+    router is fitted in an appendix panel; no model is trained or fine-tuned; no self-serving, no quantisation.)
+- Quotes:
+  - Abstract: "Five LLMs answer 1,047 FinQA and 695 TAT-QA questions with single calls, three-sample voting, and two-round discussion, and we test agreement-gated cascades frozen on FinQA dev."
+  - Abstract: "Prior comparisons count calls or tokens, or price errors only for model and cascade choice, yet a deployment pays both for API calls and for fixing remaining errors."
+  - §3.2 Models: "Each model runs at its minimum API reasoning setting, fixed across Single, Vote, and Discussion."
+  - §5.1 Spending More Buys Repetition: "voting shifts accuracy by only −0.10 to +0.67 points over the matched first sample across all five models"
+  - App. J: "forced escalation whenever any reported operand was absent from the evidence text/table or failed arithmetic recomputation to the stated answer."
+  - §7 Discussion and Conclusion: "cost-aware evaluations should set margins from error costs and compare against independent verification"
+  - §8 Limitations: "deep neural routers or dedicated neural verifiers remain untested."
+- Bearing: (a) closest design-side financial study, but QA single numbers, cost in dollars not a token cap, no
+  checker feedback arm, no training/serving factor — does not fill (a). Supports finding 4 of RELATED_WORK
+  (vote/discussion are replications) and adds a *financial* precedent: "63.5–100%" same-wrong majorities.
+  (b)(c)(d): none.
+
+## 2611.20423 — FinVerify: A Verification Framework for Financial Agents
+- First author Mao Guan (4 authors). v1 16 Nov 2026. NeurIPS 2026 workshop "Who Verifies the Agents?". **Full text read.**
+- Verifier, not a design/training/serving study. LLM (Claude Haiku 4.5) structures claims; deterministic validators
+  + Z3 decide; Accept/Reject/Abstain. Benchmarks: Agent Finance Reasoning, FinQA, TAT-QA, FinanceBench-67, XBRLFiling.
+  Has an as-of rule (`no_lookahead`: "available(d) ≤ as_of"). No restatement/amendment handling mentioned
+  (grep for restat/amend: none). Fixed candidate sets; no revise loop.
+- Quotes:
+  - Abstract: "On XBRLFiling, FinVerify checks each answer against facts and calculation relationships filed with the United States Securities and Exchange Commission (SEC), achieving 99.8% precision and 97.0% decision accuracy"
+  - §4 Experimental Setup: "Every verifier judges the same fixed candidates over frozen evidence; candidates are generated once and never regenerated, controlling for candidate quality."
+  - §4.2 Verifiers and metrics: "Every language-model step uses Claude Haiku 4.5"
+  - §6 Limitations: "We neither compare against VeriFin nor ablate the temporal, comparability, and financial-model protocols"
+- Bearing: checker-side precedent (XBRL facts + as-of + period/unit/scale comparability), next to VeriFin. (a) no;
+  (b) no; (c) no (one filing version, no flips); (d) no (fitter assigns "period, unit, scale, entity, and accounting
+  basis" per operand, but no released linking set).
+- Its reference [15] led to the next item, which this pass judged the most important new find.
+
+## NEW: 2611.04375 — LLM-Generated Investment Research Memos Need Validation (found via FinVerify ref. [15])
+- First author Chenri Luo (4 authors, Columbia/NYU). v1 3 Nov 2026. NeurIPS 2026 workshop TAE. **Full text read.**
+- 1,440 memos (4 agents x 30 companies x 12 quarters, 2023Q1–2025Q4), 77,272 extracted claims, each verified
+  against the same official source bundle (10-Q/10-K, earnings release, ...). Five labels; "refuted" = directly
+  contradicted. Memo-level "contamination" = at least one refuted claim.
+- Quotes:
+  - Abstract: "even with a refutation rate of just 1–2%, roughly four in ten memos contain at least one claim contradicted by official filings."
+  - §3.2 Memo Generation: "Each memo is constrained to 900–1,200 words, excluding a 6–8 item metrics table."
+  - §4.2 Source-based Verification: "These are rule-based checks on the extracted evidence, not a test of XBRL tag identity."
+  - §6 Limitations and Future Work: "The study evaluates four complete agent configurations under one prompt in one domain."
+  - §6: "Official materials can differ in timing, accounting basis, reporting scope, and later amendment."
+  - §6 (on a verify-and-revise loop): "we have not tested whether it reduces memo-level contamination."
+  - §4.4 Quality Control and Human Audit contains unfilled placeholders: "[X1] confirmed the automated decision" (the verified-label audit numbers are missing in v1; the refuted-label audit, 188/200 = 94.0%, is filled).
+- Bearing: **closest prior work to Study 1's outcome measure** — share of numbers/claims in LLM-written analyses
+  of SEC filers that are contradicted by official filings. Differences: it compares four agent products (model +
+  harness + access date confounded), not analyst designs; no token cap; no checker-feedback, placebo or
+  by-reference arm (App. K proposes verify-and-revise: "We do not implement or evaluate this loop in the current study"); checker is rule-based
+  evidence matching over a document bundle, explicitly not XBRL-tag-based; claims are all material statements,
+  not only numbers; no training or serving factor. (a): anticipates the *outcome* on written analyses, not the
+  cross-factor design. (c): mentions later amendment only as a limitation. (b)(d): none.
+- Consequence for wording: AddsUp must not claim to be first to measure contradicted numbers in LLM-written
+  financial analyses against filings; cite 2611.04375 (and its contamination metric) in Study 1.
+
+## 2611.25071 — FinVeriQA: Financial Research Agents for Question Answering: Routing, Retrieval, MCP Tool Use, and Provenance-Aware Evidence Verification
+- First author Meenakshi Rajpurohit (5 authors, San José State). v1 18 Nov 2026. **Full text read.**
+- Component study of a prototype (router, Python calculator, RAG, Mistral-7B writer, code validator). Small test sets.
+  Serves open models via Ollama (4-bit) on V100, A100, and one run on a Colab T4 — quantisation is a fixed
+  condition, not a factor.
+- Quotes:
+  - Abstract: "a code validator checks that cited IDs exist and that numbers match computed notes"
+  - Abstract: "a shared-evidence check (the kind our validator performs) catches 35% of the errors, whereas a check against the original passage catches 77%"
+  - §1 Introduction: "connecting retrieval and XBRL to the agents is in progress"
+  - §4 (Metrics and setup): "E5 ran Ministral 3 8B [67] with Ollama on a Colab T4"
+  - Limitations and Ethics: "All models are 4-bit quantized through Ollama, and results may differ at full precision."
+- Bearing: (a) no (one pipeline; no token-matched design arms; no XBRL checker yet). (b) no — names 4-bit as an
+  untested limitation. Supports Study 1's choice of an independent checker (E8 corrupted-evidence result) and the
+  "Python computes every number" idea (cousin of numbers-by-reference). (c)(d) none.
+
+## 2607.28576 — Sample More, Reflect Less: Self-Refine and Reflexion Lose to Repeated Sampling at Equal Token Cost, from 1.5B to 7B
+- First author Iliya Mirzaei (single author). v1 30 Jul 2026. **Full text read.**
+- Seven methods (CoT, Plan-and-Solve, Self-Refine, Reflexion, forced Reflexion, Best-of-N self-verify, 3-agent
+  debate) vs self-consistency **at matched generated-token cost** (baseline curve interpolated at each method's
+  measured cost). Qwen2.5 1.5B/3B/7B, GSM8K and MATH-500, 150 questions each, CPU llama.cpp, 8-bit weights.
+- Quotes:
+  - Abstract: "No method is reliably better than repeated sampling at equal cost anywhere."
+  - §2.3 Measuring cost: "We measure cost as the number of tokens the model generates, summed over every call a method makes for a single question."
+  - §1 Introduction (Scope): "We study mathematical reasoning with automatically checkable answers on CPU hardware"
+  - §6.5 Limitations: "Weights are stored at 8 bits. This is close to full precision for these model sizes, but it is not identical, and we cannot rule out that quantisation interacts with the methods differently."
+- Bearing: (a) strong precedent for token-matched self-review/debate vs vote (Study 1 arms), on math, no external
+  checker, quantisation explicitly not studied. Self-review vs vote at equal tokens is a replication target, not new.
+  (b)(c)(d) none.
+
+## 2612.19424 — When Do Explicit Verifier Verdicts Help LLM Agents? Evidence Quality and Repair in Self-Correction
+- First author Ruide Yin (3 authors). v1 11 Dec 2026. **Full text read.**
+- Generate-check-revise loop; varies how verifier output is shown, crossed with hidden degradation where scores
+  are replaced by draws from the verifier's own score distribution (at the top level, verdicts carry no information
+  — a placebo-like control). Domains: text detoxification and maths.
+- Quotes:
+  - Abstract: "Holding first attempts and verifier scores fixed, we vary only the presentation (no verifier output, raw scores and thresholds, or explicit verdicts, margins and cross-verifier agreement), cross it with a hidden degradation of the scores, and run the full revision loop in text detoxification and mathematical problem solving."
+  - §4.3 Experiment 1: Fixed-State Identification: "At λhigh the evidence carries no information about the state"
+  - §6.2 The Controller Keeps Responding to Verdicts That Carry No Information: "The gap did not fall when the verdicts stopped carrying information."
+  - §6.2: "the controller’s acceptance rate on failing states rose from 0.707 under No-Verifier to 0.820 under A1"
+- Bearing: direct precedent for Study 1's placebo (uninformative/shuffled checker verdicts) arm and for "the model
+  follows verdicts regardless of content"; not finance, not numbers against filings. (a)–(d) none directly.
+
+## 2608.19626 — Auditing and Decomposing Feedback-Driven Evolution in LLM Test Generation under the Oracle Problem
+- First author Yunhao Liang (6 authors). v1 20 Aug 2026. **Full text read.**
+- Code test generation; genuine 3-round feedback loop vs density-matched placebo, call- and slot-matched.
+- Quotes:
+  - §1 Introduction: "we introduce a density-matched placebo that preserves the iterative prompt, history size, detected-set cardinality, and kill-count density while randomizing the input–fault correspondence."
+  - §3.3 Real and placebo feedback: "Real and Placebo are therefore matched in both calls and slots"
+  - Abstract: "External Real-Placebo differences are +0.13 and -0.50 points, while held-out differences are +1.99 and +0.28 points and do not provide robust evidence of fine-grained feedback benefit."
+- Bearing: second precedent for the placebo-feedback arm (with matched calls); code domain. (a)–(d) none.
+
+## 2607.11414 — Confidently Wrong: Detecting Hallucinations in Financial Question Answering from LLM Internal States
+- Single author Richard Zhe Wang. v1 13 Jul 2026, v2 13 Oct 2026 (v2 read). **Full text read.**
+- Linear probes on residual stream; FinQA and TAT-QA; Qwen3-8B, Llama-3.1-8B, Gemma-2-9B.
+- Quotes:
+  - Abstract: "among confident answers, those for which all eight resamples agree, 15-23% are wrong on FinQA."
+  - §6 Discussion and limitations: "The experiments are restricted to numerical answers, which can be graded mechanically, and the findings may not extend to free-text financial QA."
+- Bearing: none of the four gaps. Supports the case against agreement as a correctness signal (vote arm). A trained
+  probe could not serve as the study checker under AGENTS.md rule 11 (no trained part).
+
+## 2610.04642 — Grounding Probes: Generator-Independent Hallucination Detection from Observer Model Hidden States
+- First author Michael Rathmayr (3 authors, TU Wien / KR Labs). v1 3 Oct 2026. **Full text read.**
+- Observer-model hidden-state probe for RAG grounding (RAGTruth); not numeric, not finance.
+- Quotes:
+  - §3 Grounding Probes: "We did not evaluate the released probes under quantization."
+  - Abstract: "Fitted on 15,090 annotated responses it reaches 0.879-0.894 AUROC on RAGTruth test across four observers"
+- Bearing: none of the four gaps.
+
+## 2609.33052 — BudgetVerify: Budget-Tiered Verification for Financial QA
+- First author Janet Jenq (2 authors). v1 27 Sep 2026. COLM 2026 Workshop on Efficient Reasoning. **Full text read.**
+- Router chooses no verification / LLM check-and-revise / solve-first-then-compare (with deterministic calculator and
+  operand grounding). FinQA only; gpt-5.4 family and Qwen 3.5/3.6 models; costs in tokens. Router is trained.
+- Quotes:
+  - §3.1 Problem Formulation: "We study financial question answering in a single-candidate generator-verifier setting."
+  - §4 (baselines): "It is candidate-centered: it defaults to keeping the generator answer and revises only obvious local errors, such as malformed outputs, copied wrong values, or single-step arithmetic inconsistencies in the candidate’s stated operands."
+- Bearing: (a) partial precedent for a cost-accounted check-and-revise arm in finance (QA, gold answers, not filings;
+  verifier is the same LLM, not a deterministic XBRL checker; no training/serving factor). (b)(c)(d) none.
+
+## SSRN 7415198 — point-in-time SEC data working paper
+- **Not read.** papers.ssrn.com returned HTTP 403 with the page "Content Blocked ... We have detected that you may
+  be using an automated script or search engine our site does not support." (both abstract page and Delivery.cfm).
+  Title, author and content unknown. Not found on arXiv by searches (`point-in-time` AND `XBRL`/`EDGAR`,
+  `restatement` AND `XBRL`, `"first-filed"`). Whether it counts verdict flips or evaluates LLMs **remains open**;
+  the owner must open it in a browser.
+- Adjacent arXiv items found by those searches (abstracts only): 2609.38754 "Reclassified to Conform" (Chris
+  Martin, 30 Sep 2026; reconstructs multi-year statements across filings, "marked where a number was restated";
+  no LLM evaluation, no flip count); 2608.12984 "Reconcile Once, Write Anytime" (Xing Zhang, 13 Aug 2026;
+  point-in-time library + multi-agent report writer, "reading only evidence with as_of <= T (no look-ahead)",
+  "A shared metric ledger removes 6,845 cross-section contradictions to zero"; deterministic QC gate; no restatement
+  flip count stated in abstract). Neither fills (c) on abstract evidence; 2608.12984 is a further cousin of Study 1
+  (written reports, as-of rule, contradictions) and was not read in full.
+
+## ACL 2025.emnlp-main.479 — Does quantization affect models’ performance on long-context tasks?
+- First author Anmol Mekala (UMass Amherst; with Atmakuru, Song, Karpinska, Iyyer). EMNLP 2025. **Full text read.**
+- Five methods (FP8, GPTQ-int8, AWQ-int4, GPTQ-int4, BNB-nf4), five models, vLLM on A100/H100. Tasks: RULER and
+  ONERULER (needle-in-a-haystack key-value retrieval, exact match), NoCha (claim pairs), FActScore (VeriScore
+  factuality of biographies), CS4 (constrained story writing).
+- Quotes:
+  - §2 (benchmark tasks, RULER): "performance is measured using exact match accuracy against the gold answer."
+  - App. B Benchmarks: additional details: "testing the model’s ability to precisely extract the correct value without partial matching."
+  - §3 Results and discussion: "when model precision is reduced to 4-bits, regardless of the quantization method." (preceded by "accuracy on RULER and ONERULER drops by up to 16%")
+- Bearing (b): it **does** measure exact retrieval of planted values (incl. 32-character UUIDs) from long synthetic
+  contexts under quantisation, plus long-form factuality (VeriScore). It does **not** measure copying of numbers from
+  filings/tool results into written prose, nor numeric contradiction against a source. So (b) stays "not found" for
+  filed numbers in written analyses, but must be worded narrowly: exact-match retrieval under 4-bit is measured.
+
+## ACL 2026.uncertainlp-main.37 — Does Quantization Change What Agreement Means? A Paired Audit of Homogeneous LLM Panels
+- Single author Ananto Nayan Bala. UncertaiNLP 2026. **Full text read** (short paper).
+- FP16 vs bitsandbytes NF4; Qwen2.5-3B, Phi-3.5-mini; 300 TruthfulQA MC1 + 300 GSM8K; five-member panels.
+- Quotes:
+  - Abstract: "Under strict parsing, quantization reduces GSM8K panel accuracy by 10.5 percentage points for Qwen2.5-3B and 6.3 for Phi-3.5-mini."
+  - §3.1 Models, tasks, and generation: "Only the stored weights are converted after training; no retraining is performed, and prompts and decoding are unchanged."
+  - §3.1: "GSM8K requests a derivation ending in FINAL: <number> within 256 new tokens."
+- Bearing (b): task accuracy and agreement only; no copying or contradiction of source numbers. Bears on a
+  serving x design interaction (vote under quantisation), not on (b) as defined.
+
+---
+
+## Updated gap verdicts
+
+| Gap | Verdict after this pass | Change |
+|---|---|---|
+| (a) one measure across design, training and serving on many-number written analyses | **Not found** | 2612.13402 read: QA, cost in USD, no token match, no checker loop, no training/serving. But the *outcome* (contradicted claims in LLM-written memos vs filings) is anticipated by **2611.04375**; design-arm contrasts (token-matched self-review vs vote; placebo verdicts) are anticipated on other tasks by 2607.28576, 2612.19424, 2608.19626. |
+| (b) wrong numbers under quantisation (exact copying of filed numbers) | **Not found**, wording narrowed | 2025.emnlp-main.479 measures exact-match retrieval of planted values under 4-bit (RULER), not filed numbers in prose; uncertainlp-37 accuracy/agreement only; FinVeriQA, 2607.28576, 2610.04642 name quantisation as an untested limitation. |
+| (c) verdict flips first-filed vs restated | **Not found; SSRN 7415198 still unread** (403) | 2611.04375 mentions "later amendment" only as a limitation; 2609.38754 marks restated cells but evaluates no LLM. |
+| (d) public sentence-number → concept/period/unit/scale set | unchanged (partly covered by HiFi-KPI, FiNER) | none of the papers read here releases such a set. |
+
+## Verdict on "a study done in the same form"
+
+No paper read is a study done in the same form as Study 1, 2 or 3 (same outcome — deterministic checking of
+numbers against filings — and the same factors):
+- **Study 1**: the nearest is 2611.04375 (same broad outcome on written memos, against official filings, 30
+  companies), but its factor is four agent products, not analyst designs under a token cap; its checker is rule-based
+  evidence matching, "not a test of XBRL tag identity"; it runs no feedback, placebo or by-reference arm. 2612.13402
+  has design-like factors (single/vote/discussion/cascade) in finance but scores single QA answers against gold with no
+  token matching and no checker loop. Together they mean Study 1 is a combination of known pieces (outcome from
+  2611.04375; arms from 2607.28576, 2612.19424, 2608.19626, 2612.13402), not a new question; public text must cite them
+  and should not claim first measurement of contradicted numbers in LLM-written financial analyses.
+- **Study 2**: nothing here (gap d unchanged).
+- **Study 3**: nothing here measures contradicted numbers or exact copying of filed numbers under quantisation or
+  other serving choices; FinVeriQA serves 4-bit models on a T4 but does not vary serving.
+
+AGENTS.md rule 14 ("Stop and ask when: T001 finds a study done in the same form") is, on this evidence, not
+triggered; but 2611.04375 is close enough to Study 1's outcome that the owner should see it before Study 1's
+pre-registration. SSRN 7415198 remains unread and is the one open item for gap (c).

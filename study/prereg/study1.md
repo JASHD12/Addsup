@@ -8,6 +8,15 @@ Under one token cap per answer, with one open-weights model and one read-only to
 which ways of producing a written analysis of a US company's reported figures lead to
 fewer numbers that contradict the company's filings?
 
+## Prior work (T001, `docs/RELATED_WORK.md`)
+The outcome has a close precedent: 2611.04375 checked memos from four agent
+configurations against official filings, under one prompt, with no token cap, no checker
+loop, no placebo and no numbers by reference. The arm contrasts have precedents on other
+tasks: 2612.13402 (vote and discussion on FinQA and TAT-QA, not matched by tokens),
+2607.28576 (self-refine against repeated sampling at equal token cost) and 2612.19424 and
+2608.19626 (placebo feedback). The report cites them and does not claim to be the first to
+measure contradicted numbers in written financial analyses.
+
 ## Units and data
 - Companies: the 150 US filers of Form 10-K with the highest revenue in the last complete
   fiscal year that have all ten metrics for three years, from the snapshot named in

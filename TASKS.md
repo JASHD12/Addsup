@@ -21,9 +21,10 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
   and two quantisation studies (ACL Anthology 2025.emnlp-main.479 and
   2026.uncertainlp-main.37). Done when `docs/RELATED_WORK.md` ends with one of: "open",
   "answered by X: we replicate with new factors", "stop and ask".
-  Status: 2026-12-21: docs/RELATED_WORK.md ends with "open". Provisional: ten papers
-    (2612.13402 and SSRN 7415198 among them) could not be opened; finish when arXiv and
-    SSRN are reachable.
+  Status: 2026-12-21, second pass: every arXiv and ACL item is read in full, and no
+    study done in the same form was found. The nearest work is 2611.04375 (finding 8),
+    for the owner before H7. SSRN 7415198 is still unread (SSRN refuses automated
+    access), so `docs/RELATED_WORK.md` ends with "open".
 - [x] T002: Skeleton: `AGENTS.md` with the rules of B2, `TASKS.md`, `HUMAN_TODO.md`,
   `THIRD_PARTY.md`, MIT licence, CI with tests and lint and no secrets.
   Done 2026-12-21: files present; `tests/test_skeleton.py` checks them and that CI uses no

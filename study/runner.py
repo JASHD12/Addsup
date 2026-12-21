@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 from collections.abc import Sequence
 from pathlib import Path
@@ -43,7 +44,8 @@ def make_model(spec: str) -> Model:
         name, _, rev = model.partition("@")
         if not base or not name:
             raise ValueError("use openai:<base_url>:<model>[@revision]")
-        return OpenAICompatible(base_url=base, model=name, revision=rev)
+        key = os.environ.get("ADDSUP_API_KEY", "none")  # hosted replication only (T311)
+        return OpenAICompatible(base_url=base, model=name, revision=rev, api_key=key)
     raise ValueError(f"unknown model spec {spec!r}")
 
 

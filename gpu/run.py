@@ -6,7 +6,8 @@
 ``smoke`` records the card, driver and library versions. ``vllm-pilot`` installs vLLM, serves
 the candidate model with ``--dtype=half`` (a T4 has no bfloat16) and measures tokens per
 second at 1 and 8 parallel requests. The fallbacks of T007 are separate tasks:
-``vllm-pilot --vllm-version 0.32.0`` and ``llamacpp-pilot``.
+``vllm-pilot --vllm-version 0.32.0`` and ``llamacpp-pilot``. ``study1`` is the main run of
+Study 1 (T306), only after the registration tag.
 """
 
 from __future__ import annotations
@@ -144,6 +145,87 @@ def vllm_pilot(args: argparse.Namespace) -> dict[str, Any]:
     return result
 
 
+def study1(args: argparse.Namespace) -> dict[str, Any]:
+    """T306: serve the chosen model (pinned revision) and run ``addsup study run`` on it.
+
+    The repository is checked out at the tagged commit by the kernel; the snapshot comes
+    in as a Kaggle data source (``--snapshot``). Restartable: the runner skips answers
+    already in its partial file, so a rerun of the kernel continues where it stopped.
+    """
+    spec = f"vllm=={args.vllm_version}" if args.vllm_version else "vllm"
+    install = run([sys.executable, "-m", "pip", "install", "-q", spec, "-e", "."], timeout=2400)
+    cmd = [
+        sys.executable,
+        "-m",
+        "vllm.entrypoints.openai.api_server",
+        "--model",
+        args.model,
+        "--dtype",
+        "half",
+        "--max-model-len",
+        str(args.max_len),
+        "--port",
+        "8000",
+        "--gpu-memory-utilization",
+        "0.9",
+        "--tensor-parallel-size",
+        str(args.tp),
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        args.tool_parser,
+        "--seed",
+        "0",
+    ]
+    if args.revision:
+        cmd += ["--revision", args.revision]
+    server = subprocess.Popen(
+        cmd,
+        stdout=open(Path(args.out) / "vllm.log", "w"),  # noqa: SIM115 - lives with the server
+        stderr=subprocess.STDOUT,
+    )
+    result: dict[str, Any] = {
+        "task": "study1",
+        "model": args.model,
+        "revision": args.revision,
+        "install_tail": install[-2000:],
+        **gpu_info(),
+    }
+    try:
+        if not wait_ready("http://127.0.0.1:8000/v1/models"):
+            result["error"] = "server did not start; see vllm.log"
+            return result
+        model_spec = f"openai:http://127.0.0.1:8000/v1:{args.model}"
+        if args.revision:
+            model_spec += f"@{args.revision}"
+        study_cmd = [
+            sys.executable,
+            "-m",
+            "addsup.cli",
+            "study",
+            "run",
+            "--model",
+            model_spec,
+            "--snapshot",
+            args.snapshot,
+            "--questions",
+            args.questions,
+            "--cap",
+            str(args.cap),
+            "--repeat-share",
+            "0.2",
+            "--records",
+            str(Path(args.out) / "records"),
+        ]
+        if args.arms:
+            study_cmd += ["--arms", args.arms]
+        if args.dev:
+            study_cmd.append("--dev")
+        result["study_tail"] = run(study_cmd)[-4000:]
+    finally:
+        server.terminate()
+    return result
+
+
 def llamacpp_pilot(args: argparse.Namespace) -> dict[str, Any]:
     return {"task": "llamacpp-pilot", "note": "fallback 2 of T007; not run yet", **gpu_info()}
 
@@ -152,6 +234,7 @@ TASKS: dict[str, Callable[[argparse.Namespace], dict[str, Any]]] = {
     "smoke": smoke,
     "vllm-pilot": vllm_pilot,
     "llamacpp-pilot": llamacpp_pilot,
+    "study1": study1,
 }
 
 
@@ -163,6 +246,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--model", default="Qwen/Qwen3-4B-Instruct-2507")
     ap.add_argument("--vllm-version", default="")
     ap.add_argument("--max-len", type=int, default=8192)
+    ap.add_argument("--revision", default="")
+    ap.add_argument("--tp", type=int, default=1, help="tensor parallel size (2 for two T4)")
+    ap.add_argument("--tool-parser", default="hermes")
+    ap.add_argument("--snapshot", default="data/snapshot/latest")
+    ap.add_argument("--questions", default="study/questions.yaml")
+    ap.add_argument("--cap", type=int, default=12_000)
+    ap.add_argument("--arms", default="")
+    ap.add_argument("--dev", action="store_true")
     args = ap.parse_args(argv)
     started = datetime.now(UTC)
     result = TASKS[args.task](args)

@@ -116,3 +116,17 @@ def test_filing_evidence_agreement(demo: Service) -> None:
     out = compare_filing_evidence(demo.store, [q, bad])
     assert (out["agree"], out["disagree"]) == (1, 1)
     assert datetime.now(UTC)
+
+
+def test_gate_needs_labels_and_passes_on_them(tmp_path: Path) -> None:
+    from addsup.records import write_record
+    from study.gate import gate
+
+    out = gate(tmp_path)
+    assert not out["passed"] and "labels" in out["missing"]
+    write_record(tmp_path, "labels", {"gate_90": False, "low": 0.85, "contradicted_labelled": 40})
+    assert not gate(tmp_path)["passed"]
+    write_record(tmp_path, "labels", {"gate_90": True, "low": 0.93, "contradicted_labelled": 60})
+    write_record(tmp_path, "agreement", {"disagreements": [{"decision": None}, {"decision": "x"}]})
+    out = gate(tmp_path)
+    assert out["passed"] and out["referee_disagreements_undecided"] == 1

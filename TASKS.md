@@ -150,23 +150,44 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 
 ## M3 Study 1
 
-- [ ] T301: Model candidates, the choice rule and free GPU hours per arm; a cost table for the
+- [~] T301: Model candidates, the choice rule and free GPU hours per arm; a cost table for the
   optional hosted replication (H4, H5).
+  Status: Code done: study/models.yaml (5 candidates, licence and revision from the Hub
+    API), study/model_choice.py (rule, GPU hours, hosted cost); the choice waits for the
+    pilot on the free GPU and H5.
 - [~] T302: `study/questions.yaml`.
   Status: Code done: study/questions.py builds and reads questions.yaml; the file itself
     waits for the snapshot and companies.csv.
-- [ ] T303: Pilot on the 20 development companies: fixes the cap, applies the floor rule,
+- [~] T303: Pilot on the 20 development companies: fixes the cap, applies the floor rule,
   fixes the number of test companies by the size rule.
-- [ ] T304: Instrument gate: T108, T110, T111 and the labels of H8.
-- [ ] T305: Registration drafts for the three studies (H7).
-- [ ] T306: Main run after the tag, on the free GPU, restartable, records with hashes.
-- [ ] T307: `study/analyse.py` with tests on synthetic data with a known answer.
-- [ ] T308: `docs/REPORT.md` and a PDF. A null result is reported as it is.
-- [ ] T309: The second labelling sample and the referee's disagreements, each decided by
+  Status: Code done: study/pilot.py (cap grid, floor rule, size rule) with tests; the
+    pilot waits for the snapshot and the free GPU.
+- [~] T304: Instrument gate: T108, T110, T111 and the labels of H8.
+  Status: Code done: study/gate.py and scripts/labels.py; the gate waits for the
+    instrument records and the owner's labels (H8).
+- [~] T305: Registration drafts for the three studies (H7).
+  Status: Drafts in study/prereg/ (study1-3) and study/DEVIATIONS.md; registration waits
+    for the owner (H7).
+- [~] T306: Main run after the tag, on the free GPU, restartable, records with hashes.
+  Status: Code done: gpu/run.py study1 task (vLLM, pinned revision, restartable runner);
+    the run waits for the tag.
+- [x] T307: `study/analyse.py` with tests on synthetic data with a known answer.
+  Status: study/analyse.py and scripts/analyse.py; tests/test_analyse.py recovers known
+    differences on synthetic data.
+- [~] T308: `docs/REPORT.md` and a PDF. A null result is reported as it is.
+  Status: Template docs/REPORT.md and scripts/report.py (every number names its record);
+    text waits for results.
+- [~] T309: The second labelling sample and the referee's disagreements, each decided by
   reading the filing.
-- [ ] T310: `scripts/check_prereg_order.py` in CI: each tag is older than the first record of
+  Status: The agreement report lists each disagreement with an empty decision; deciding
+    waits for the run and the owner.
+- [x] T310: `scripts/check_prereg_order.py` in CI: each tag is older than the first record of
   its study.
-- [ ] T311: Optional: V1, V3, V5 and V6 on one hosted model, same items.
+  Status: scripts/check_prereg_order.py runs in CI with full history;
+    tests/test_prereg_order.py.
+- [~] T311: Optional: V1, V3, V5 and V6 on one hosted model, same items.
+  Status: Supported by study/runner.py (openai: model spec, key from ADDSUP_API_KEY) and
+    the cost table; optional, needs H4.
 
 ## M4 Product and launch
 

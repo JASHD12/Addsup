@@ -25,10 +25,12 @@ compare = [
 study = [
     "inspect-ai==0.3.298",
     "pyyaml>=6",
+    "statsmodels>=0.14",
 ]
 dev = [
     "inspect-ai==0.3.298",
     "pyyaml>=6",
+    "statsmodels>=0.14",
     "types-pyyaml>=6",
     "crossfoot==0.1.0",
     "numaudit==0.1.0",

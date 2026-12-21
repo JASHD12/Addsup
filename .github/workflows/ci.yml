@@ -13,6 +13,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
@@ -26,3 +29,5 @@ jobs:
         run: uv run mypy
       - name: Tests (offline, fake model)
         run: uv run pytest
+      - name: Registration order (T310)
+        run: uv run python scripts/check_prereg_order.py

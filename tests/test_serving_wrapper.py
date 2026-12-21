@@ -107,3 +107,55 @@ def test_supervisor_restarts() -> None:
     started[-1].alive = False  # the process died
     sup.check()
     assert sup.restarts == 2 and len(started) == 3
+
+
+def test_a_burst_cannot_slip_past_the_bound() -> None:
+    """All requests arrive before any body has: exactly max_active + max_waiting get in,
+    the rest get the overload answer at once. The body arrives late, as over a socket."""
+    import asyncio
+    import json as _json
+
+    up = fake_app(words=10, delay=0.02)
+    with serve(up) as upstream:
+        app = create_wrapper(upstream, max_active=1, max_waiting=1)
+        payload = _json.dumps({**BODY, "stream": False}).encode()
+
+        async def call() -> int:
+            scope = {
+                "type": "http",
+                "asgi": {"version": "3.0"},
+                "http_version": "1.1",
+                "method": "POST",
+                "scheme": "http",
+                "path": "/v1/chat/completions",
+                "raw_path": b"/v1/chat/completions",
+                "query_string": b"",
+                "root_path": "",
+                "headers": [(b"content-type", b"application/json")],
+                "client": ("127.0.0.1", 1),
+                "server": ("w", 80),
+            }
+            sent = False
+            status = 0
+
+            async def receive() -> dict[str, Any]:
+                nonlocal sent
+                if sent:
+                    await asyncio.sleep(3600)  # the client stays connected
+                sent = True
+                await asyncio.sleep(0.05)  # the body arrives after every request has
+                return {"type": "http.request", "body": payload, "more_body": False}
+
+            async def send(message: dict[str, Any]) -> None:
+                nonlocal status
+                if message["type"] == "http.response.start":
+                    status = int(message["status"])
+
+            await app(scope, receive, send)
+            return status
+
+        async def burst() -> list[int]:
+            return list(await asyncio.gather(*(call() for _ in range(10))))
+
+        codes = asyncio.run(burst())
+    assert codes.count(503) == 8 and codes.count(200) == 2, codes

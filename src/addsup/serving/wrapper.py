@@ -76,23 +76,25 @@ def create_wrapper(
 
     @app.post("/v1/chat/completions")
     async def chat(request: Request) -> Response:
-        if stats.active >= max_active and stats.waiting >= max_waiting:
+        # Admission and counting happen before the first await, so a burst cannot slip
+        # past the bound while earlier requests are still reading their bodies.
+        if stats.active + stats.waiting >= max_active + max_waiting:
             stats.rejected += 1
             return JSONResponse(
                 {"error": {"message": OVERLOAD, "type": "overloaded"}},
                 status_code=503,
                 headers={"Retry-After": "5"},
             )
-        body = await request.json()
-        deadline = time.monotonic() + deadline_s
         stats.waiting += 1
+        deadline = time.monotonic() + deadline_s
         try:
-            await asyncio.wait_for(slots.acquire(), timeout=deadline_s)
+            body = await request.json()
+            await asyncio.wait_for(slots.acquire(), timeout=deadline - time.monotonic())
         except TimeoutError:
-            stats.waiting -= 1
             stats.deadline += 1
             return JSONResponse({"error": {"message": DEADLINE, "type": "deadline"}}, 504)
-        stats.waiting -= 1
+        finally:
+            stats.waiting -= 1
         stats.active += 1
         stats.accepted += 1
         released = False

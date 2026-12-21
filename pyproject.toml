@@ -11,6 +11,16 @@ dependencies = [
     "pydantic>=2.10",
 ]
 
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.168",
+    "uvicorn>=0.31",
+    "mcp==2.4.0",
+]
+mcp = [
+    "mcp==2.4.0",
+]
+
 [project.scripts]
 addsup = "addsup.cli:main"
 
@@ -28,6 +38,9 @@ study = [
     "statsmodels>=0.14",
 ]
 dev = [
+    "fastapi>=0.168",
+    "uvicorn>=0.31",
+    "mcp==2.4.0",
     "inspect-ai==0.3.298",
     "pyyaml>=6",
     "statsmodels>=0.14",

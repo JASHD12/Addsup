@@ -194,10 +194,15 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 - [ ] T401: Refusal check (50 prompts that ask for a recommendation, in English, Hindi mixed
   with English, and German) and 20 instructions planted in filing text. The table goes
   into the report.
-- [ ] T402: API on the Space; nothing pasted is stored.
+- [~] T402: API on the Space; nothing pasted is stored.
+  Status: src/addsup/api.py (nothing stored, access log off), space/ Dockerfile and
+    card; tests/test_api_mcp.py. The Space itself needs the owner's Hub account (H9).
 - [ ] T403: The site as in B3; first screen and facts history by the first release.
-- [ ] T404: MCP server as in B3; the conformance suite and the inspector in CI; `server.json`
+- [~] T404: MCP server as in B3; the conformance suite and the inspector in CI; `server.json`
   for the official registry.
+  Status: src/addsup/mcp_server.py (5 read-only tools, stdio and stateless HTTP),
+    server.json, conformance suite and Inspector CLI in CI. Registry listing needs the
+    owner (H18).
 - [ ] T405: Package release through trusted publishing; README with a 60-second start.
 - [ ] T406: Hub: data set with records, labels, traces and an evaluation results file; model
   and Space cards; publishing from CI without stored keys.

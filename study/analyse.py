@@ -107,9 +107,10 @@ def contrast(
     diffs: dict[str, list[float]] = {}
     paired = 0
     for q in both:
-        if a[q].share is None or b[q].share is None:
+        sa, sb = a[q].share, b[q].share
+        if sa is None or sb is None:
             continue
-        diffs.setdefault(a[q].company, []).append(100 * (a[q].share - b[q].share))
+        diffs.setdefault(a[q].company, []).append(100 * (sa - sb))
         paired += 1
     if paired:
         point, lo, hi = cluster_bootstrap(diffs, resamples=resamples, seed=seed)

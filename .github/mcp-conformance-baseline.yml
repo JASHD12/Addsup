@@ -1,0 +1,11 @@
+# Known, explained failures of the MCP conformance suite (T404). Each entry is one check.
+server:
+  # The scenario calls a request that needs a client capability (sampling or
+  # elicitation). None of the five read-only tools needs one, so the server never
+  # answers with MissingRequiredClientCapabilityError.
+  - server-stateless:sep-2575-server-rejects-undeclared-capability
+  - server-stateless:sep-2575-missing-capability-http-400
+  # Warnings (SHOULD): the tool list and the (empty) prompt list never change while the
+  # server runs, so there is no list change to notify.
+  - server-stateless:sep-2575-server-sends-prompts-list-changed-on-subscription
+  - server-stateless:sep-2575-server-sends-tools-list-changed-on-subscription

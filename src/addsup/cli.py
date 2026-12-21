@@ -65,6 +65,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--top", type=int, default=5)
     _common(p)
 
+    p = sub.add_parser("mcp", help="run the MCP server (stdio, or --http)")
+    p.add_argument("--http", action="store_true")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+
     p = sub.add_parser("study", help="study runs (from the repository)")
     p.add_argument("action", choices=["run"])
     p.add_argument("--dev", action="store_true", help="development companies only")
@@ -104,6 +109,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command is None:
         parser.print_help()
         return 0
+    if args.command == "mcp":
+        try:
+            from addsup.mcp_server import main as mcp_main
+        except ImportError:
+            print("the MCP server needs the extra: pip install 'addsup[mcp]'", file=sys.stderr)
+            return 2
+        argv2 = ["--host", args.host, "--port", str(args.port)] + (["--http"] if args.http else [])
+        return mcp_main(argv2)
     if args.command == "study":
         if Path("study/runner.py").is_file() and "" not in sys.path:
             sys.path.insert(0, str(Path.cwd()))

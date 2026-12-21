@@ -232,8 +232,12 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
   Status: docs/HOW_THIS_WAS_BUILT.md: who did what (planning session, coding agent, the
     two sub-agent parts, the owner's acts exactly as docs/DECISIONS.md lists them).
     tests/test_how_built.py fails when the two lists differ.
-- [ ] T408: Launch pack for H11: a facts sheet in which every number names its record, three
+- [~] T408: Launch pack for H11: a facts sheet in which every number names its record, three
   screenshots, a 90-second demo script, answers to ten likely questions.
+  Status: docs/launch/: FACTS.md generated from records by scripts/facts_sheet.py (each
+    number with its record and place in it; none yet), screens/ (six screenshots, demo
+    snapshot), DEMO.md (90 seconds), QA.md (ten questions, no measured number).
+    tests/test_launch.py. Waiting: records, and screenshots on the real snapshot.
 - [x] T409: `docs/interview/` and five repair drills: five branches, each with one planted
   fault (as-of leak, tolerance, fiscal year, basis, token cap) and a failing test.
   Status: docs/interview/ (README, WALKTHROUGH of claims, tolerance, resolve, match;

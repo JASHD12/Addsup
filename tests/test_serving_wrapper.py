@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import time
+from collections.abc import MutableMapping
 from typing import Any
 
 import httpx
@@ -146,7 +147,7 @@ def test_a_burst_cannot_slip_past_the_bound() -> None:
                 await asyncio.sleep(0.05)  # the body arrives after every request has
                 return {"type": "http.request", "body": payload, "more_body": False}
 
-            async def send(message: dict[str, Any]) -> None:
+            async def send(message: MutableMapping[str, Any]) -> None:
                 nonlocal status
                 if message["type"] == "http.response.start":
                     status = int(message["status"])

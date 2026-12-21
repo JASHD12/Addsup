@@ -254,6 +254,8 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
     src/addsup/action.py: job summary, ::error at the line of each contradicted number,
     fail-on setting. tests/test_action.py; CI job 'action' runs it from the checkout.
 - [ ] T412: Optional: a live analyst (arm V6) on a ZeroGPU Space; recorded runs otherwise.
+  Status: not started. The fallback is in place: the site shows recorded runs (T403).
+    A live Space needs the Hub Space (H9) and the owner's call that it is worth it.
 - [x] T413: The environment of B3 with unit tests. No training here.
   Status: src/addsup/env/: CheckerEnv for TRL 1.20 environment_factory (tools as public
     methods, submit_answer, get_reward = (verified - contradicted) / max(stated,

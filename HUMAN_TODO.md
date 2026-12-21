@@ -9,6 +9,12 @@ items itself. "You" means the owner.
 Items the agent is blocked on today, newest first. The owner moves an item to "Done" with
 the date.
 
+- T110 provenance: the referee was written by a sub-agent of the coding session, not in a
+  separate session. It was told to read `docs/DESIGN.md` only and never `src/` or
+  `tests/`; it reports that it opened neither, but one `git status` showed it some file
+  names under them (`referee/README.md`, "Provenance"). Decide: keep it as it is, with that
+  sentence in the report, or have it rewritten in a fresh session that has only
+  `docs/DESIGN.md`.
 - H1: the public repository exists as `jashd12/addsup`? The agent works in this
   repository; confirm it is the one meant, and that it is public or will be at launch.
 - H2: set `SEC_USER_AGENT` (a project contact alias, for example

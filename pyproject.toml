@@ -45,8 +45,8 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests", "scripts", "study", "gpu"]
+files = ["src", "tests", "scripts", "study", "gpu", "referee"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "referee/tests"]
 addopts = "-ra"

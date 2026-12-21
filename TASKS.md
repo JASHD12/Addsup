@@ -102,9 +102,13 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 - [~] T109: Labelling sheet for H8, the checker's verdict hidden until the owner has marked.
   Status: Code done: study/labels.py makes sealed sheets and reveals with the Wilson
     gate; labelling waits for the owner (H8).
-- [ ] T110: `referee/`: written in a separate session from `docs/DESIGN.md` only, on the
+- [~] T110: `referee/`: written in a separate session from `docs/DESIGN.md` only, on the
   SEC's quarterly statement files; a CI test forbids imports between the two; an
   agreement report on every study claim.
+  Status: referee/ built (23 tests on synthetic FSDS data); tests/test_separation.py
+    forbids imports both ways; study/agreement.py and scripts/agreement.py make the
+    report. Real run waits for the snapshot and FSDS files; provenance waits for the
+    owner (HUMAN_TODO).
 - [~] T111: Outside checks of the fact layer: agreement with `edgar-pit` on 1,000 random
   queries (company, metric, period, as-of), and with the answer key of Filing-Evidence
   where companies and metrics overlap.

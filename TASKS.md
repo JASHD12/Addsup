@@ -266,7 +266,12 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 
 ## M5 The linker (Study 2)
 
-- [ ] T501: The data set and its card.
+- [~] T501: The data set and its card.
+  Status: src/addsup/linker/data.py (iXBRL parser on the standard library: masked
+    sentence or row, tag, fiscal period, unit, scale, sign, accession; no dimensions or
+    custom tags), split by company and fiscal year with check_separation (rule 11 leak
+    test), scripts/linker_data.py fetch and build with a record, hub/linker_dataset
+    card. tests/test_linker_data.py (7). Waiting: SEC network (H3) to fetch the reports.
 - [ ] T502: The five baselines.
 - [ ] T503: Training code with the seven kinds of hard negatives.
 - [ ] T504: Continued pretraining and the number-shape variant.

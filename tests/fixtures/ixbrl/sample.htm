@@ -1,0 +1,34 @@
+<html xmlns:ix="http://www.xbrl.org/2013/inlineXBRL"><body>
+<div style="display:none"><ix:header>
+<ix:hidden>
+<ix:nonNumeric name="dei:DocumentType" contextRef="fy25">10-K</ix:nonNumeric>
+<ix:nonNumeric name="dei:DocumentFiscalYearFocus" contextRef="fy25">2025</ix:nonNumeric>
+<ix:nonNumeric name="dei:DocumentPeriodEndDate" contextRef="fy25">2025-01-26</ix:nonNumeric>
+<ix:nonNumeric name="dei:EntityCentralIndexKey" contextRef="fy25">0000009001</ix:nonNumeric>
+</ix:hidden>
+<ix:resources>
+<xbrli:context id="fy25"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0000009001</xbrli:identifier></xbrli:entity>
+<xbrli:period><xbrli:startDate>2024-01-29</xbrli:startDate><xbrli:endDate>2025-01-26</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="fy24"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0000009001</xbrli:identifier></xbrli:entity>
+<xbrli:period><xbrli:startDate>2023-01-30</xbrli:startDate><xbrli:endDate>2024-01-28</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="q4"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0000009001</xbrli:identifier></xbrli:entity>
+<xbrli:period><xbrli:startDate>2024-10-28</xbrli:startDate><xbrli:endDate>2025-01-26</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:context id="bs25"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0000009001</xbrli:identifier></xbrli:entity>
+<xbrli:period><xbrli:instant>2025-01-26</xbrli:instant></xbrli:period></xbrli:context>
+<xbrli:context id="seg"><xbrli:entity><xbrli:identifier scheme="http://www.sec.gov/CIK">0000009001</xbrli:identifier>
+<xbrli:segment><xbrldi:explicitMember dimension="srt:ProductOrServiceAxis">x:DataCenterMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity>
+<xbrli:period><xbrli:startDate>2024-01-29</xbrli:startDate><xbrli:endDate>2025-01-26</xbrli:endDate></xbrli:period></xbrli:context>
+<xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit>
+<xbrli:unit id="usdPerShare"><xbrli:divide><xbrli:unitNumerator><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unitNumerator>
+<xbrli:unitDenominator><xbrli:measure>xbrli:shares</xbrli:measure></xbrli:unitDenominator></xbrli:divide></xbrli:unit>
+</ix:resources></ix:header></div>
+<h2>Results</h2>
+<p>Revenue for fiscal year 2025 was $<ix:nonFraction name="us-gaap:Revenues" contextRef="fy25" unitRef="usd" scale="9" decimals="-8">130.5</ix:nonFraction> billion, up from $<ix:nonFraction name="us-gaap:Revenues" contextRef="fy24" unitRef="usd" scale="9" decimals="-8">60.9</ix:nonFraction> billion a year ago.</p>
+<p>Fourth-quarter revenue was $<ix:nonFraction name="us-gaap:Revenues" contextRef="q4" unitRef="usd" scale="9">39.3</ix:nonFraction> billion. Data center revenue was $<ix:nonFraction name="us-gaap:Revenues" contextRef="seg" unitRef="usd" scale="9">115.2</ix:nonFraction> billion.</p>
+<table>
+<tr><td>Diluted net income per share</td><td>$</td><td><ix:nonFraction name="us-gaap:EarningsPerShareDiluted" contextRef="fy25" unitRef="usdPerShare">2.94</ix:nonFraction></td></tr>
+<tr><td>Cash and cash equivalents</td><td><ix:nonFraction name="us-gaap:CashAndCashEquivalentsAtCarryingValue" contextRef="bs25" unitRef="usd" scale="6">8,589</ix:nonFraction></td></tr>
+<tr><td>Other income (expense)</td><td><ix:nonFraction name="us-gaap:OtherNonoperatingIncomeExpense" contextRef="fy25" unitRef="usd" scale="6" sign="-">12</ix:nonFraction></td></tr>
+<tr><td>Custom measure</td><td><ix:nonFraction name="abc:CustomThing" contextRef="fy25" unitRef="usd" scale="6">7</ix:nonFraction></td></tr>
+</table>
+</body></html>

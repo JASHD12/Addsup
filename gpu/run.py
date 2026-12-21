@@ -41,7 +41,7 @@ def gpu_info() -> dict[str, Any]:
             ["nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader"]
         )
     try:
-        import torch  # type: ignore[import-not-found]
+        import torch
 
         info["torch"] = torch.__version__
         info["cuda"] = torch.version.cuda

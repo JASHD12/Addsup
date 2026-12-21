@@ -272,7 +272,13 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
     custom tags), split by company and fiscal year with check_separation (rule 11 leak
     test), scripts/linker_data.py fetch and build with a record, hub/linker_dataset
     card. tests/test_linker_data.py (7). Waiting: SEC network (H3) to fetch the reports.
-- [ ] T502: The five baselines.
+- [~] T502: The five baselines.
+  Status: src/addsup/linker/baselines.py: rules, BM25 (own code), public embedding model
+    and cross-encoder (sentence-transformers, loaded lazily), the Study 1 model choosing
+    among BM25's top 20; src/addsup/linker/evaluate.py: candidate pools, top-1 with a
+    bootstrap over companies, top-5, latency, paired difference, conformal threshold,
+    the win rule. tests/test_linker_eval.py (9). Waiting: the data (T501) and the
+    registered model names.
 - [ ] T503: Training code with the seven kinds of hard negatives.
 - [ ] T504: Continued pretraining and the number-shape variant.
 - [ ] T505: The 17M encoder from scratch: tokenizer, pretraining, fine-tuning.

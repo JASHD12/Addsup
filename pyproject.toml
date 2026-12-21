@@ -81,7 +81,13 @@ files = ["src", "tests", "scripts", "study", "gpu", "referee"]
 
 [[tool.mypy.overrides]]
 # Optional extra (T413), not installed in development: the adapter is tested with stand-ins.
-module = ["openenv", "openenv.*"]
+module = [
+    "openenv", "openenv.*",
+    # Training extra (M5), not installed in development: those paths import them lazily.
+    "torch", "torch.*", "sentence_transformers", "sentence_transformers.*",
+    "transformers", "transformers.*", "tokenizers", "tokenizers.*",
+    "onnxruntime", "onnxruntime.*", "optimum", "optimum.*", "trackio", "datasets",
+]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

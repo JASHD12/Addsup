@@ -44,14 +44,16 @@ the date.
   `AddsUp research addsup@your-alias.example`) as an environment variable of the agent's
   session and, later, as a repository secret for the snapshot workflow. T004 refuses to
   run without it.
-- H3, network part: the agent's session cannot reach `www.sec.gov`, `data.sec.gov`,
-  `arxiv.org`, `export.arxiv.org`, `aclanthology.org`, `papers.ssrn.com` or `kaggle.com`.
-  T001 needs arXiv, the ACL Anthology and SSRN to finish reading (ten papers unread, see
-  `docs/RELATED_WORK.md`); T003 needs the SEC's and Kaggle's terms pages; T004, T005,
-  T008, T102 and T111 need the SEC hosts to build the real snapshot. Everything else is
-  built and tested offline meanwhile.
-- T003: read the SEC's terms of automated access and Kaggle's terms (or allow the hosts
-  above and the agent adds the quotes to `docs/DATA.md`).
+- H3, network part: approved on 21 December 2026 in the session's prompt. A personal
+  cloud environment `addsup` now allows `www.sec.gov`, `data.sec.gov`, `arxiv.org`,
+  `export.arxiv.org`, `aclanthology.org`, `papers.ssrn.com`, `www.kaggle.com` and
+  `huggingface.co`. arXiv, the ACL Anthology and Kaggle answer. The SEC answers 403 to any
+  request without a declared contact, so the real snapshot (T004, T005, T008, T102, T111)
+  still waits on H2.
+- T003: Kaggle's terms page renders only in a browser (its HTML holds no text), so the
+  agent cannot quote it: read it and paste the sentence on notebooks and GPU use into
+  `docs/DATA.md`, or say where a plain copy lives. The SEC's terms page needs H2 first;
+  then the agent adds that quote.
 - T006: check the name "AddsUp" in the trademark registers (USPTO, EUIPO, India) before
   the first release; the package registries are free (`docs/NAME_CHECK.md`).
 - T001 finding to decide on: the linker data set is not wholly new (HiFi-KPI links numbers

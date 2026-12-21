@@ -23,14 +23,16 @@ Where things stand:
 
 What blocks the most, in order:
 
-1. Network for the session (H3): the SEC hosts, arXiv and the ACL Anthology. Without
-   them there is no real snapshot (T004, T005, T008, T102) and T001 cannot finish its
-   reading.
-2. `SEC_USER_AGENT` (H2).
+1. `SEC_USER_AGENT` (H2). The session's network now allows the SEC, arXiv and the ACL
+   Anthology (you approved the `addsup` environment on 21 December). The SEC still
+   refuses every request without a declared contact, so the real snapshot (T004, T005,
+   T008, T102) waits on H2 alone.
+2. Kaggle's terms: the page renders only in a browser, so the quote for T003 is yours.
 3. The Kaggle account and token (H3). These start the free-GPU path (T007). After them
    come the model choice (H5) and the registrations (H7).
 4. Two decisions already in `HUMAN_TODO.md`: how the referee was written (T110), and the
    narrower claim for Study 2 (T001, finding 3).
 
-What the agent did not do: post anything, create accounts, change settings or secrets,
-start workflows, or spend money (rule 8).
+What the agent did not do: post anything, create accounts, change repository settings or
+secrets, start workflows, or spend money (rule 8). It proposed one change outside the
+repository, the network of its own cloud session, and you approved it in the prompt.

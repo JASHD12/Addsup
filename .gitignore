@@ -17,3 +17,5 @@ data/snapshot/**/*.parquet
 logs/
 .env
 data/dryrun/
+web/tests/node_modules/
+web/tests/out/

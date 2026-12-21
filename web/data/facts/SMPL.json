@@ -1,0 +1,706 @@
+{
+ "ticker": "SMPL",
+ "name": "SAMPLE INDUSTRIES INC",
+ "cik": 1002,
+ "periods": {
+  "FY2022": {
+   "revenue": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "revenue",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "operating_income": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "operating_income",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "net_income": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "net_income",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "eps_diluted": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "eps_diluted",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "total_assets": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "total_assets",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "total_liabilities": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "total_liabilities",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shareholders_equity": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "shareholders_equity",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "operating_cash_flow": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "operating_cash_flow",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "cash": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "cash",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shares_outstanding": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "shares_outstanding",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   }
+  },
+  "FY2023": {
+   "revenue": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "revenue",
+    "period": "FY2023",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "4812300000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "USD",
+       "start": "2023-01-01",
+       "end": "2023-12-31",
+       "value": "4812300000",
+       "accn": "0001002-24-000005",
+       "form": "10-K",
+       "filed": "2024-02-16",
+       "accepted": "2024-02-17T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100224000005/0001002-24-000005-index.htm",
+       "metric": "revenue",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001002-25-000004"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "operating_income": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "operating_income",
+    "period": "FY2023",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "1000000000",
+      "kind": "first",
+      "basis": "suspect",
+      "suspect": true,
+      "fact": {
+       "cik": 1002,
+       "tag": "OperatingIncomeLoss",
+       "unit": "USD",
+       "start": "2023-01-01",
+       "end": "2023-12-31",
+       "value": "1000000000",
+       "accn": "0001002-24-000005",
+       "form": "10-K",
+       "filed": "2024-02-16",
+       "accepted": "2024-02-17T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100224000005/0001002-24-000005-index.htm",
+       "metric": "operating_income",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     },
+     {
+      "value": "-1000000000",
+      "kind": "restatement",
+      "basis": "suspect",
+      "suspect": true,
+      "fact": {
+       "cik": 1002,
+       "tag": "OperatingIncomeLoss",
+       "unit": "USD",
+       "start": "2023-01-01",
+       "end": "2023-12-31",
+       "value": "-1000000000",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "operating_income",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "net_income": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "net_income",
+    "period": "FY2023",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "640000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "NetIncomeLoss",
+       "unit": "USD",
+       "start": "2023-01-01",
+       "end": "2023-12-31",
+       "value": "640000000",
+       "accn": "0001002-24-000005",
+       "form": "10-K",
+       "filed": "2024-02-16",
+       "accepted": "2024-02-17T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100224000005/0001002-24-000005-index.htm",
+       "metric": "net_income",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001002-25-000004"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "eps_diluted": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "eps_diluted",
+    "period": "FY2023",
+    "tag": "EarningsPerShareDiluted",
+    "unit": "USD/shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "3.21",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "start": "2023-01-01",
+       "end": "2023-12-31",
+       "value": "3.21",
+       "accn": "0001002-24-000005",
+       "form": "10-K",
+       "filed": "2024-02-16",
+       "accepted": "2024-02-17T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100224000005/0001002-24-000005-index.htm",
+       "metric": "eps_diluted",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "total_assets": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "total_assets",
+    "period": "FY2023",
+    "tag": "Assets",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "9100000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "Assets",
+       "unit": "USD",
+       "start": null,
+       "end": "2023-12-31",
+       "value": "9100000000",
+       "accn": "0001002-24-000005",
+       "form": "10-K",
+       "filed": "2024-02-16",
+       "accepted": "2024-02-17T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100224000005/0001002-24-000005-index.htm",
+       "metric": "total_assets",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "total_liabilities": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "total_liabilities",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shareholders_equity": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "shareholders_equity",
+    "period": "FY2023",
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "3900000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "StockholdersEquity",
+       "unit": "USD",
+       "start": null,
+       "end": "2023-12-31",
+       "value": "3900000000",
+       "accn": "0001002-24-000005",
+       "form": "10-K",
+       "filed": "2024-02-16",
+       "accepted": "2024-02-17T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100224000005/0001002-24-000005-index.htm",
+       "metric": "shareholders_equity",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_cash_flow": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "operating_cash_flow",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "cash": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "cash",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shares_outstanding": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "shares_outstanding",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   }
+  },
+  "FY2024": {
+   "revenue": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "revenue",
+    "period": "FY2024",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "5104700000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+       "unit": "USD",
+       "start": "2024-01-01",
+       "end": "2024-12-31",
+       "value": "5104700000",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "revenue",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_income": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "operating_income",
+    "period": "FY2024",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "1150000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "OperatingIncomeLoss",
+       "unit": "USD",
+       "start": "2024-01-01",
+       "end": "2024-12-31",
+       "value": "1150000000",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "operating_income",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "net_income": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "net_income",
+    "period": "FY2024",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "702000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "NetIncomeLoss",
+       "unit": "USD",
+       "start": "2024-01-01",
+       "end": "2024-12-31",
+       "value": "702000000",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "net_income",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "eps_diluted": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "eps_diluted",
+    "period": "FY2024",
+    "tag": "EarningsPerShareDiluted",
+    "unit": "USD/shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "3.55",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "start": "2024-01-01",
+       "end": "2024-12-31",
+       "value": "3.55",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "eps_diluted",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "total_assets": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "total_assets",
+    "period": "FY2024",
+    "tag": "Assets",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "9650000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "Assets",
+       "unit": "USD",
+       "start": null,
+       "end": "2024-12-31",
+       "value": "9650000000",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "total_assets",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "total_liabilities": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "total_liabilities",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shareholders_equity": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "shareholders_equity",
+    "period": "FY2024",
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "4250000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "StockholdersEquity",
+       "unit": "USD",
+       "start": null,
+       "end": "2024-12-31",
+       "value": "4250000000",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "shareholders_equity",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_cash_flow": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "operating_cash_flow",
+    "period": "FY2024",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "905000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "NetCashProvidedByUsedInOperatingActivities",
+       "unit": "USD",
+       "start": "2024-01-01",
+       "end": "2024-12-31",
+       "value": "905000000",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "operating_cash_flow",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "cash": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "cash",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shares_outstanding": {
+    "company": "SMPL",
+    "cik": 1002,
+    "metric": "shares_outstanding",
+    "period": "FY2024",
+    "tag": "EntityCommonStockSharesOutstanding",
+    "unit": "shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "197400000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1002,
+       "tag": "EntityCommonStockSharesOutstanding",
+       "unit": "shares",
+       "start": null,
+       "end": "2025-02-07",
+       "value": "197400000",
+       "accn": "0001002-25-000004",
+       "form": "10-K",
+       "filed": "2025-02-14",
+       "accepted": "2025-02-15T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1002/000100225000004/0001002-25-000004-index.htm",
+       "metric": "shares_outstanding",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   }
+  }
+ }
+}

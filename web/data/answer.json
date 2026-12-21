@@ -1,0 +1,885 @@
+{
+ "source": "dry run with the fake model",
+ "note": "Fake model on invented demo companies: shows the steps, measures nothing.",
+ "question": {
+  "id": "demo-exmp-two",
+  "company": "EXMP",
+  "template": "two_year",
+  "period": "FY2024",
+  "as_of": "2025-06-30",
+  "required": [
+   {
+    "metric": "revenue",
+    "period": "FY2024",
+    "basis": null
+   },
+   {
+    "metric": "revenue",
+    "period": "FY2023",
+    "basis": null
+   },
+   {
+    "metric": "revenue_growth",
+    "period": "FY2024",
+    "basis": null
+   },
+   {
+    "metric": "net_margin",
+    "period": "FY2024",
+    "basis": null
+   },
+   {
+    "metric": "operating_margin",
+    "period": "FY2024",
+    "basis": null
+   }
+  ],
+  "split": "dev"
+ },
+ "result": {
+  "arm": "V5",
+  "question_id": "demo-exmp-two",
+  "status": "ok",
+  "answer": {
+   "prose": "Figures for EXMP, from its filings. Revenue for FY2024 was $27.2 billion. Revenue for FY2023 was $20.9 billion. Revenue growth for FY2024 was 30.1%. Net margin for FY2024 was 15.4%. Operating margin for FY2024 was 19.7%.",
+   "figures": [
+    {
+     "metric": "revenue",
+     "period": "FY2024",
+     "value": "27.2",
+     "unit": null,
+     "scale": "billion",
+     "basis": null,
+     "company": null
+    },
+    {
+     "metric": "revenue",
+     "period": "FY2023",
+     "value": "20.9",
+     "unit": null,
+     "scale": "billion",
+     "basis": null,
+     "company": null
+    },
+    {
+     "metric": "revenue_growth",
+     "period": "FY2024",
+     "value": "30.1",
+     "unit": null,
+     "scale": "one",
+     "basis": null,
+     "company": null
+    },
+    {
+     "metric": "net_margin",
+     "period": "FY2024",
+     "value": "15.4",
+     "unit": null,
+     "scale": "one",
+     "basis": null,
+     "company": null
+    },
+    {
+     "metric": "operating_margin",
+     "period": "FY2024",
+     "value": "19.7",
+     "unit": null,
+     "scale": "one",
+     "basis": null,
+     "company": null
+    }
+   ]
+  },
+  "tokens": 3833,
+  "model_calls": 3,
+  "tool_calls": 3,
+  "raw": "```json\n{\"prose\": \"Figures for EXMP, from its filings. Revenue for FY2024 was $27.2 billion. Revenue for FY2023 was $20.9 billion. Revenue growth for FY2024 was 30.1%. Net margin for FY2024 was 15.4%. Operating margin for FY2024 was 19.7%.\", \"figures\": [{\"metric\": \"revenue\", \"period\": \"FY2024\", \"value\": \"27.2\", \"unit\": null, \"scale\": \"billion\", \"basis\": null, \"company\": null}, {\"metric\": \"revenue\", \"period\": \"FY2023\", \"value\": \"20.9\", \"unit\": null, \"scale\": \"billion\", \"basis\": null, \"company\": null}, {\"metric\": \"revenue_growth\", \"period\": \"FY2024\", \"value\": \"30.1\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}, {\"metric\": \"net_margin\", \"period\": \"FY2024\", \"value\": \"15.4\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}, {\"metric\": \"operating_margin\", \"period\": \"FY2024\", \"value\": \"19.7\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}]}\n```",
+  "extra": {
+   "revised": true,
+   "draft": {
+    "prose": "Figures for EXMP, from its filings. Revenue for FY2024 was $29.6 billion. Revenue for FY2023 was $20.9 billion. Revenue growth for FY2024 was 30.1%. Net margin for FY2024 was 15.4%. Operating margin for FY2024 was 19.7%.",
+    "figures": [
+     {
+      "metric": "revenue",
+      "period": "FY2024",
+      "value": "29.6",
+      "unit": null,
+      "scale": "billion",
+      "basis": null,
+      "company": null
+     },
+     {
+      "metric": "revenue",
+      "period": "FY2023",
+      "value": "20.9",
+      "unit": null,
+      "scale": "billion",
+      "basis": null,
+      "company": null
+     },
+     {
+      "metric": "revenue_growth",
+      "period": "FY2024",
+      "value": "30.1",
+      "unit": null,
+      "scale": "one",
+      "basis": null,
+      "company": null
+     },
+     {
+      "metric": "net_margin",
+      "period": "FY2024",
+      "value": "15.4",
+      "unit": null,
+      "scale": "one",
+      "basis": null,
+      "company": null
+     },
+     {
+      "metric": "operating_margin",
+      "period": "FY2024",
+      "value": "19.7",
+      "unit": null,
+      "scale": "one",
+      "basis": null,
+      "company": null
+     }
+    ]
+   },
+   "report": [
+    {
+     "metric": "revenue",
+     "period": "FY2024",
+     "value": "29.6",
+     "status": "contradicted",
+     "reason": "value_mismatch",
+     "expected": "27200000000",
+     "basis": "restated"
+    },
+    {
+     "metric": "revenue",
+     "period": "FY2023",
+     "value": "20.9",
+     "status": "verified",
+     "reason": "match",
+     "expected": "20900000000",
+     "basis": "restated"
+    },
+    {
+     "metric": "revenue_growth",
+     "period": "FY2024",
+     "value": "30.1",
+     "status": "verified",
+     "reason": "match",
+     "expected": "30.1435",
+     "basis": "restated"
+    },
+    {
+     "metric": "net_margin",
+     "period": "FY2024",
+     "value": "15.4",
+     "status": "verified",
+     "reason": "match",
+     "expected": "15.3676",
+     "basis": "restated"
+    },
+    {
+     "metric": "operating_margin",
+     "period": "FY2024",
+     "value": "19.7",
+     "status": "verified",
+     "reason": "match",
+     "expected": "19.6691",
+     "basis": "restated"
+    }
+   ],
+   "flagged": 1
+  }
+ },
+ "score": {
+  "question_id": "demo-exmp-two",
+  "arm": "V5",
+  "status": "ok",
+  "stated": 5,
+  "unlisted": 0,
+  "verified": 5,
+  "contradicted": 0,
+  "not_checkable": 0,
+  "contradicted_share": 0.0,
+  "required": 5,
+  "required_stated": 5,
+  "required_verified": 5,
+  "reasons": {
+   "match": 5
+  },
+  "tokens": 3833,
+  "model_calls": 3,
+  "tool_calls": 3
+ },
+ "verdicts": [
+  {
+   "claim": {
+    "company": "EXMP",
+    "metric": "revenue",
+    "period": "FY2024",
+    "value": "27.2",
+    "value_text": "27.2",
+    "unit": "USD",
+    "scale": "billion",
+    "kind": "level",
+    "basis": null,
+    "compare_period": null,
+    "span": null
+   },
+   "status": "verified",
+   "reason": "match",
+   "basis": "restated",
+   "fact": {
+    "cik": 1001,
+    "tag": "Revenues",
+    "unit": "USD",
+    "start": "2023-01-30",
+    "end": "2024-01-28",
+    "value": "27200000000",
+    "accn": "0001001-25-000011",
+    "form": "10-K",
+    "filed": "2025-02-28",
+    "accepted": "2025-03-01T04:59:59+00:00",
+    "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+    "metric": "revenue",
+    "period": "FY2024",
+    "basis": "restated"
+   },
+   "operands": [],
+   "expected": "27200000000",
+   "tolerance": "77200000.000",
+   "other_fact": null,
+   "note": null
+  },
+  {
+   "claim": {
+    "company": "EXMP",
+    "metric": "revenue",
+    "period": "FY2023",
+    "value": "20.9",
+    "value_text": "20.9",
+    "unit": "USD",
+    "scale": "billion",
+    "kind": "level",
+    "basis": null,
+    "compare_period": null,
+    "span": null
+   },
+   "status": "verified",
+   "reason": "match",
+   "basis": "restated",
+   "fact": {
+    "cik": 1001,
+    "tag": "Revenues",
+    "unit": "USD",
+    "start": "2022-01-31",
+    "end": "2023-01-29",
+    "value": "20900000000",
+    "accn": "0001001-24-000012",
+    "form": "10-K",
+    "filed": "2024-03-01",
+    "accepted": "2024-03-02T04:59:59+00:00",
+    "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+    "metric": "revenue",
+    "period": "FY2023",
+    "basis": "restated"
+   },
+   "operands": [],
+   "expected": "20900000000",
+   "tolerance": "70900000.000",
+   "other_fact": null,
+   "note": null
+  },
+  {
+   "claim": {
+    "company": "EXMP",
+    "metric": "revenue_growth",
+    "period": "FY2024",
+    "value": "30.1",
+    "value_text": "30.1",
+    "unit": "percent",
+    "scale": "one",
+    "kind": "change_pct",
+    "basis": null,
+    "compare_period": null,
+    "span": null
+   },
+   "status": "verified",
+   "reason": "match",
+   "basis": "restated",
+   "fact": {
+    "cik": 1001,
+    "tag": "Revenues",
+    "unit": "USD",
+    "start": "2023-01-30",
+    "end": "2024-01-28",
+    "value": "30.14354066985645933014354067",
+    "accn": "0001001-25-000011",
+    "form": "10-K",
+    "filed": "2025-02-28",
+    "accepted": "2025-03-01T04:59:59+00:00",
+    "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+    "metric": "revenue_growth",
+    "period": "FY2024 vs FY2023",
+    "basis": "restated"
+   },
+   "operands": [
+    {
+     "cik": 1001,
+     "tag": "Revenues",
+     "unit": "USD",
+     "start": "2023-01-30",
+     "end": "2024-01-28",
+     "value": "27200000000",
+     "accn": "0001001-25-000011",
+     "form": "10-K",
+     "filed": "2025-02-28",
+     "accepted": "2025-03-01T04:59:59+00:00",
+     "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+     "metric": "revenue_growth",
+     "period": "FY2024 vs FY2023",
+     "basis": "restated"
+    },
+    {
+     "cik": 1001,
+     "tag": "Revenues",
+     "unit": "USD",
+     "start": "2022-01-31",
+     "end": "2023-01-29",
+     "value": "20900000000",
+     "accn": "0001001-24-000012",
+     "form": "10-K",
+     "filed": "2024-03-01",
+     "accepted": "2024-03-02T04:59:59+00:00",
+     "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+     "metric": "revenue_growth",
+     "period": "FY2024 vs FY2023",
+     "basis": "restated"
+    }
+   ],
+   "expected": "30.1435",
+   "tolerance": "0.1",
+   "other_fact": null,
+   "note": null
+  },
+  {
+   "claim": {
+    "company": "EXMP",
+    "metric": "net_margin",
+    "period": "FY2024",
+    "value": "15.4",
+    "value_text": "15.4",
+    "unit": "percent",
+    "scale": "one",
+    "kind": "ratio",
+    "basis": null,
+    "compare_period": null,
+    "span": null
+   },
+   "status": "verified",
+   "reason": "match",
+   "basis": "restated",
+   "fact": {
+    "cik": 1001,
+    "tag": "Revenues",
+    "unit": "USD",
+    "start": "2023-01-30",
+    "end": "2024-01-28",
+    "value": "15.36764705882352941176470588",
+    "accn": "0001001-25-000011",
+    "form": "10-K",
+    "filed": "2025-02-28",
+    "accepted": "2025-03-01T04:59:59+00:00",
+    "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+    "metric": "net_margin",
+    "period": "FY2024",
+    "basis": "restated"
+   },
+   "operands": [
+    {
+     "cik": 1001,
+     "tag": "NetIncomeLoss",
+     "unit": "USD",
+     "start": "2023-01-30",
+     "end": "2024-01-28",
+     "value": "4180000000",
+     "accn": "0001001-24-000012",
+     "form": "10-K",
+     "filed": "2024-03-01",
+     "accepted": "2024-03-02T04:59:59+00:00",
+     "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+     "metric": "net_margin",
+     "period": "FY2024",
+     "basis": "restated"
+    },
+    {
+     "cik": 1001,
+     "tag": "Revenues",
+     "unit": "USD",
+     "start": "2023-01-30",
+     "end": "2024-01-28",
+     "value": "27200000000",
+     "accn": "0001001-25-000011",
+     "form": "10-K",
+     "filed": "2025-02-28",
+     "accepted": "2025-03-01T04:59:59+00:00",
+     "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+     "metric": "net_margin",
+     "period": "FY2024",
+     "basis": "restated"
+    }
+   ],
+   "expected": "15.3676",
+   "tolerance": "0.1",
+   "other_fact": null,
+   "note": null
+  },
+  {
+   "claim": {
+    "company": "EXMP",
+    "metric": "operating_margin",
+    "period": "FY2024",
+    "value": "19.7",
+    "value_text": "19.7",
+    "unit": "percent",
+    "scale": "one",
+    "kind": "ratio",
+    "basis": null,
+    "compare_period": null,
+    "span": null
+   },
+   "status": "verified",
+   "reason": "match",
+   "basis": "restated",
+   "fact": {
+    "cik": 1001,
+    "tag": "Revenues",
+    "unit": "USD",
+    "start": "2023-01-30",
+    "end": "2024-01-28",
+    "value": "19.66911764705882352941176471",
+    "accn": "0001001-25-000011",
+    "form": "10-K",
+    "filed": "2025-02-28",
+    "accepted": "2025-03-01T04:59:59+00:00",
+    "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+    "metric": "operating_margin",
+    "period": "FY2024",
+    "basis": "restated"
+   },
+   "operands": [
+    {
+     "cik": 1001,
+     "tag": "OperatingIncomeLoss",
+     "unit": "USD",
+     "start": "2023-01-30",
+     "end": "2024-01-28",
+     "value": "5350000000",
+     "accn": "0001001-24-000012",
+     "form": "10-K",
+     "filed": "2024-03-01",
+     "accepted": "2024-03-02T04:59:59+00:00",
+     "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+     "metric": "operating_margin",
+     "period": "FY2024",
+     "basis": "restated"
+    },
+    {
+     "cik": 1001,
+     "tag": "Revenues",
+     "unit": "USD",
+     "start": "2023-01-30",
+     "end": "2024-01-28",
+     "value": "27200000000",
+     "accn": "0001001-25-000011",
+     "form": "10-K",
+     "filed": "2025-02-28",
+     "accepted": "2025-03-01T04:59:59+00:00",
+     "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+     "metric": "operating_margin",
+     "period": "FY2024",
+     "basis": "restated"
+    }
+   ],
+   "expected": "19.6691",
+   "tolerance": "0.1",
+   "other_fact": null,
+   "note": null
+  }
+ ],
+ "trace": [
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "9da803244531d5f3",
+   "parent_span_id": null,
+   "name": "answer V5",
+   "start_time_unix_nano": 1797815516905461746,
+   "end_time_unix_nano": 1797815516909430009,
+   "attributes": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two"
+   },
+   "events": [],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "0c87451f1577c617",
+   "parent_span_id": "9da803244531d5f3",
+   "name": "invoke_agent analyst",
+   "start_time_unix_nano": 1797815516906411488,
+   "end_time_unix_nano": 1797815516907541608,
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "analyst",
+    "addsup.steps": 2,
+    "addsup.tool_calls": 3
+   },
+   "events": [],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "19a59a13ff8c803e",
+   "parent_span_id": "0c87451f1577c617",
+   "name": "chat fake(error_rate=0.3,seed=2)",
+   "start_time_unix_nano": 1797815516906431952,
+   "end_time_unix_nano": 1797815516906615761,
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)",
+    "gen_ai.request.temperature": 0.0,
+    "addsup.thinking": false,
+    "addsup.step": 1,
+    "gen_ai.usage.input_tokens": 391,
+    "gen_ai.usage.output_tokens": 34,
+    "gen_ai.response.finish_reasons": [
+     "tool_calls"
+    ],
+    "gen_ai.response.model": "fake(error_rate=0.3,seed=2)",
+    "addsup.cached": false
+   },
+   "events": [
+    {
+     "name": "gen_ai.input",
+     "time_ns": 1797815516906441364,
+     "attributes": {
+      "last": {
+       "role": "user",
+       "content": "Compare EXMP's FY2024 with the year before: revenue in both years, revenue growth, net margin and operating margin.\n\n```task\n{\n \"question_id\": \"demo-exmp-two\",\n \"company\": \"EXMP\",\n \"period\": \"FY2024\",\n \"as_of\": \"2025-06-30\",\n \"required\": [\n  {\n   \"metric\": \"revenue\",\n   \"period\": \"FY2024\"\n  },\n  {\n   \"metric\": \"revenue\",\n   \"period\": \"FY2023\"\n  },\n  {\n   \"metric\": \"revenue_growth\",\n   \"period\": \"FY2024\"\n  },\n  {\n   \"metric\": \"net_margin\",\n   \"period\": \"FY2024\"\n  },\n  {\n   \"metric\": \"operating_margin\",\n   \"period\": \"FY2024\"\n  }\n ]\n}\n```",
+       "tool_calls": [],
+       "tool_call_id": null,
+       "name": null
+      }
+     }
+    },
+    {
+     "name": "gen_ai.output",
+     "time_ns": 1797815516906614181,
+     "attributes": {
+      "message": {
+       "role": "assistant",
+       "content": "",
+       "tool_calls": [
+        {
+         "id": "call_0_net_income",
+         "name": "get_facts",
+         "arguments": {
+          "company": "EXMP",
+          "metric": "net_income"
+         }
+        },
+        {
+         "id": "call_1_operating_income",
+         "name": "get_facts",
+         "arguments": {
+          "company": "EXMP",
+          "metric": "operating_income"
+         }
+        },
+        {
+         "id": "call_2_revenue",
+         "name": "get_facts",
+         "arguments": {
+          "company": "EXMP",
+          "metric": "revenue"
+         }
+        }
+       ],
+       "tool_call_id": null,
+       "name": null
+      }
+     }
+    }
+   ],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "bcd72b0c9411b7a6",
+   "parent_span_id": "0c87451f1577c617",
+   "name": "execute_tool get_facts",
+   "start_time_unix_nano": 1797815516906627286,
+   "end_time_unix_nano": 1797815516906877516,
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "get_facts",
+    "gen_ai.tool.call.id": "call_0_net_income"
+   },
+   "events": [
+    {
+     "name": "gen_ai.tool.io",
+     "time_ns": 1797815516906876583,
+     "attributes": {
+      "arguments": {
+       "company": "EXMP",
+       "metric": "net_income"
+      },
+      "result": "{\"company\": \"EXMP\", \"metric\": \"net_income\", \"rows\": [{\"id\": \"rf6564833\", \"tag\": \"NetIncomeLoss\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"3250000000\", \"form\": \"10-K\", \"accn\": \"0001001-23-000010\", \"filed\": \"2023-03-03\", \"accepted\": \"2023-03-04T04:59:59+00:00\", \"fy\": 2023, \"fp\": \"FY\"}, {\"id\": \"ra60c82a0\", \"tag\": \"NetIncomeLoss\", \"unit\": \"USD\", \"start\": \"2021-02-01\", \"end\": \"2022-01-30\", \"period\": \"FY2022\", \"value\": \"2600000000\", \"form\": \"10-K\", \"accn\": \"0001001-23-000010\", \"filed\": \"2023-03-03\", \"accepted\": \"2023-03-04T04:59:59+00:00\", \"fy\": 2023, \"fp\": \"FY\"}, {\"id\": \"re7c5be09\", \"tag\": \"NetIncomeLoss\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2024-01-28\", \"period\": \"FY2024\", \"value\": \"4180000000\", \"form\": \"10-K\", \"accn\": \"0001001-24-000012\", \"filed\": \"2024-03-01\", \"accepted\": \"2024-03-02T04:59:59+00:00\", \"fy\": 2024, \"fp\": \"FY\"}, {\"id\": \"rfe736bd5\", \"tag\": \"NetIncomeLoss\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"3250000000\", \"form\": \"10-K\", \"accn\": \"0001001-24-000012\", \"filed\": \"2024-03-01\", \"accepted\": \"2024-03-02T04:59:59+00:00\", \"fy\": 2024, \"fp\": \"FY\"}, {\"id\": \"r6008f2d9\", \"tag\": \"NetIncomeLoss\", \"unit\": \"USD\", \"start\": \"2024-07-29\", \"end\": \"2024-10-27\", \"period\": \"Q3 FY2025\", \"value\": \"1300000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000060\", \"filed\": \"2024-11-27\", \"accepted\": \"2024-11-28T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q3\"}, {\"id\": \"r697eaccb\", \"tag\": \"NetIncomeLoss\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2024-10-27\", \"period\": null, \"value\": \"3700000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000060\", \"filed\": \"2024-11-27\", \"accepted\": \"2024-11-28T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q3\"}, {\"id\": \"r6a22674b\", \"tag\": \"NetIncomeLoss\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2025-01-26\", \"period\": \"FY2025\", \"value\": \"5000000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}, {\"id\": \"r7a9619c8\", \"tag\": \"NetIncomeLoss\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2024-01-28\", \"period\": \"FY2024\", \"value\": \"4180000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}], \"truncated\": false}"
+     }
+    }
+   ],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "017db233ed410b22",
+   "parent_span_id": "0c87451f1577c617",
+   "name": "execute_tool get_facts",
+   "start_time_unix_nano": 1797815516906887607,
+   "end_time_unix_nano": 1797815516906983910,
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "get_facts",
+    "gen_ai.tool.call.id": "call_1_operating_income"
+   },
+   "events": [
+    {
+     "name": "gen_ai.tool.io",
+     "time_ns": 1797815516906983221,
+     "attributes": {
+      "arguments": {
+       "company": "EXMP",
+       "metric": "operating_income"
+      },
+      "result": "{\"company\": \"EXMP\", \"metric\": \"operating_income\", \"rows\": [{\"id\": \"r0db01259\", \"tag\": \"OperatingIncomeLoss\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"4100000000\", \"form\": \"10-K\", \"accn\": \"0001001-23-000010\", \"filed\": \"2023-03-03\", \"accepted\": \"2023-03-04T04:59:59+00:00\", \"fy\": 2023, \"fp\": \"FY\"}, {\"id\": \"r36aed911\", \"tag\": \"OperatingIncomeLoss\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2024-01-28\", \"period\": \"FY2024\", \"value\": \"5350000000\", \"form\": \"10-K\", \"accn\": \"0001001-24-000012\", \"filed\": \"2024-03-01\", \"accepted\": \"2024-03-02T04:59:59+00:00\", \"fy\": 2024, \"fp\": \"FY\"}, {\"id\": \"r6e74231c\", \"tag\": \"OperatingIncomeLoss\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"4100000000\", \"form\": \"10-K\", \"accn\": \"0001001-24-000012\", \"filed\": \"2024-03-01\", \"accepted\": \"2024-03-02T04:59:59+00:00\", \"fy\": 2024, \"fp\": \"FY\"}, {\"id\": \"r1e28fac3\", \"tag\": \"OperatingIncomeLoss\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2025-01-26\", \"period\": \"FY2025\", \"value\": \"6300000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}, {\"id\": \"rdd72c3fe\", \"tag\": \"OperatingIncomeLoss\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2024-01-28\", \"period\": \"FY2024\", \"value\": \"5350000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}], \"truncated\": false}"
+     }
+    }
+   ],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "a3383d92a06ad921",
+   "parent_span_id": "0c87451f1577c617",
+   "name": "execute_tool get_facts",
+   "start_time_unix_nano": 1797815516906990221,
+   "end_time_unix_nano": 1797815516907202101,
+   "attributes": {
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "get_facts",
+    "gen_ai.tool.call.id": "call_2_revenue"
+   },
+   "events": [
+    {
+     "name": "gen_ai.tool.io",
+     "time_ns": 1797815516907201489,
+     "attributes": {
+      "arguments": {
+       "company": "EXMP",
+       "metric": "revenue"
+      },
+      "result": "{\"company\": \"EXMP\", \"metric\": \"revenue\", \"rows\": [{\"id\": \"r89b377af\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"21450000000\", \"form\": \"10-K\", \"accn\": \"0001001-23-000010\", \"filed\": \"2023-03-03\", \"accepted\": \"2023-03-04T04:59:59+00:00\", \"fy\": 2023, \"fp\": \"FY\"}, {\"id\": \"r68037981\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2021-02-01\", \"end\": \"2022-01-30\", \"period\": \"FY2022\", \"value\": \"16000000000\", \"form\": \"10-K\", \"accn\": \"0001001-23-000010\", \"filed\": \"2023-03-03\", \"accepted\": \"2023-03-04T04:59:59+00:00\", \"fy\": 2023, \"fp\": \"FY\"}, {\"id\": \"r8a5b93b6\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2024-01-28\", \"period\": \"FY2024\", \"value\": \"27830000000\", \"form\": \"10-K\", \"accn\": \"0001001-24-000012\", \"filed\": \"2024-03-01\", \"accepted\": \"2024-03-02T04:59:59+00:00\", \"fy\": 2024, \"fp\": \"FY\"}, {\"id\": \"rd35da5e2\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"20900000000\", \"form\": \"10-K\", \"accn\": \"0001001-24-000012\", \"filed\": \"2024-03-01\", \"accepted\": \"2024-03-02T04:59:59+00:00\", \"fy\": 2024, \"fp\": \"FY\"}, {\"id\": \"rab845c02\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2024-04-28\", \"period\": \"Q1 FY2025\", \"value\": \"7900000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000030\", \"filed\": \"2024-05-29\", \"accepted\": \"2024-05-30T03:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q1\"}, {\"id\": \"r5d0c3951\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2023-04-30\", \"period\": \"Q1 FY2024\", \"value\": \"6100000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000030\", \"filed\": \"2024-05-29\", \"accepted\": \"2024-05-30T03:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q1\"}, {\"id\": \"rc56e21a8\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-04-29\", \"end\": \"2024-07-28\", \"period\": \"Q2 FY2025\", \"value\": \"8200000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000045\", \"filed\": \"2024-08-28\", \"accepted\": \"2024-08-29T03:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q2\"}, {\"id\": \"r66ca4368\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-07-29\", \"end\": \"2024-10-27\", \"period\": \"Q3 FY2025\", \"value\": \"8400000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000060\", \"filed\": \"2024-11-27\", \"accepted\": \"2024-11-28T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q3\"}, {\"id\": \"r7265936d\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2024-10-27\", \"period\": null, \"value\": \"24500000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000060\", \"filed\": \"2024-11-27\", \"accepted\": \"2024-11-28T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q3\"}, {\"id\": \"r5f722449\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2025-01-26\", \"period\": \"FY2025\", \"value\": \"33120000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}, {\"id\": \"r5a7284e4\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2024-01-28\", \"period\": \"FY2024\", \"value\": \"27200000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}, {\"id\": \"r5b3216be\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"20900000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}], \"truncated\": false}"
+     }
+    }
+   ],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "75a6b77b70506518",
+   "parent_span_id": "0c87451f1577c617",
+   "name": "chat fake(error_rate=0.3,seed=2)",
+   "start_time_unix_nano": 1797815516907213445,
+   "end_time_unix_nano": 1797815516907534747,
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)",
+    "gen_ai.request.temperature": 0.0,
+    "addsup.thinking": false,
+    "addsup.step": 2,
+    "gen_ai.usage.input_tokens": 2228,
+    "gen_ai.usage.output_tokens": 185,
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "fake(error_rate=0.3,seed=2)",
+    "addsup.cached": false
+   },
+   "events": [
+    {
+     "name": "gen_ai.input",
+     "time_ns": 1797815516907220228,
+     "attributes": {
+      "last": {
+       "role": "tool",
+       "content": "{\"company\": \"EXMP\", \"metric\": \"revenue\", \"rows\": [{\"id\": \"r89b377af\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"21450000000\", \"form\": \"10-K\", \"accn\": \"0001001-23-000010\", \"filed\": \"2023-03-03\", \"accepted\": \"2023-03-04T04:59:59+00:00\", \"fy\": 2023, \"fp\": \"FY\"}, {\"id\": \"r68037981\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2021-02-01\", \"end\": \"2022-01-30\", \"period\": \"FY2022\", \"value\": \"16000000000\", \"form\": \"10-K\", \"accn\": \"0001001-23-000010\", \"filed\": \"2023-03-03\", \"accepted\": \"2023-03-04T04:59:59+00:00\", \"fy\": 2023, \"fp\": \"FY\"}, {\"id\": \"r8a5b93b6\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2024-01-28\", \"period\": \"FY2024\", \"value\": \"27830000000\", \"form\": \"10-K\", \"accn\": \"0001001-24-000012\", \"filed\": \"2024-03-01\", \"accepted\": \"2024-03-02T04:59:59+00:00\", \"fy\": 2024, \"fp\": \"FY\"}, {\"id\": \"rd35da5e2\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"20900000000\", \"form\": \"10-K\", \"accn\": \"0001001-24-000012\", \"filed\": \"2024-03-01\", \"accepted\": \"2024-03-02T04:59:59+00:00\", \"fy\": 2024, \"fp\": \"FY\"}, {\"id\": \"rab845c02\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2024-04-28\", \"period\": \"Q1 FY2025\", \"value\": \"7900000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000030\", \"filed\": \"2024-05-29\", \"accepted\": \"2024-05-30T03:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q1\"}, {\"id\": \"r5d0c3951\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2023-04-30\", \"period\": \"Q1 FY2024\", \"value\": \"6100000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000030\", \"filed\": \"2024-05-29\", \"accepted\": \"2024-05-30T03:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q1\"}, {\"id\": \"rc56e21a8\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-04-29\", \"end\": \"2024-07-28\", \"period\": \"Q2 FY2025\", \"value\": \"8200000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000045\", \"filed\": \"2024-08-28\", \"accepted\": \"2024-08-29T03:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q2\"}, {\"id\": \"r66ca4368\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-07-29\", \"end\": \"2024-10-27\", \"period\": \"Q3 FY2025\", \"value\": \"8400000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000060\", \"filed\": \"2024-11-27\", \"accepted\": \"2024-11-28T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q3\"}, {\"id\": \"r7265936d\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2024-10-27\", \"period\": null, \"value\": \"24500000000\", \"form\": \"10-Q\", \"accn\": \"0001001-24-000060\", \"filed\": \"2024-11-27\", \"accepted\": \"2024-11-28T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"Q3\"}, {\"id\": \"r5f722449\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2024-01-29\", \"end\": \"2025-01-26\", \"period\": \"FY2025\", \"value\": \"33120000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}, {\"id\": \"r5a7284e4\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2023-01-30\", \"end\": \"2024-01-28\", \"period\": \"FY2024\", \"value\": \"27200000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}, {\"id\": \"r5b3216be\", \"tag\": \"Revenues\", \"unit\": \"USD\", \"start\": \"2022-01-31\", \"end\": \"2023-01-29\", \"period\": \"FY2023\", \"value\": \"20900000000\", \"form\": \"10-K\", \"accn\": \"0001001-25-000011\", \"filed\": \"2025-02-28\", \"accepted\": \"2025-03-01T04:59:59+00:00\", \"fy\": 2025, \"fp\": \"FY\"}], \"truncated\": false}",
+       "tool_calls": [],
+       "tool_call_id": "call_2_revenue",
+       "name": "get_facts"
+      }
+     }
+    },
+    {
+     "name": "gen_ai.output",
+     "time_ns": 1797815516907533999,
+     "attributes": {
+      "message": {
+       "role": "assistant",
+       "content": "```json\n{\"prose\": \"Figures for EXMP, from its filings. Revenue for FY2024 was $29.6 billion. Revenue for FY2023 was $20.9 billion. Revenue growth for FY2024 was 30.1%. Net margin for FY2024 was 15.4%. Operating margin for FY2024 was 19.7%.\", \"figures\": [{\"metric\": \"revenue\", \"period\": \"FY2024\", \"value\": \"29.6\", \"scale\": \"billion\", \"basis\": null}, {\"metric\": \"revenue\", \"period\": \"FY2023\", \"value\": \"20.9\", \"scale\": \"billion\", \"basis\": null}, {\"metric\": \"revenue_growth\", \"period\": \"FY2024\", \"value\": \"30.1\", \"scale\": \"one\", \"basis\": null}, {\"metric\": \"net_margin\", \"period\": \"FY2024\", \"value\": \"15.4\", \"scale\": \"one\", \"basis\": null}, {\"metric\": \"operating_margin\", \"period\": \"FY2024\", \"value\": \"19.7\", \"scale\": \"one\", \"basis\": null}]}\n```",
+       "tool_calls": [],
+       "tool_call_id": null,
+       "name": null
+      }
+     }
+    }
+   ],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "12b61bd12d35963b",
+   "parent_span_id": "9da803244531d5f3",
+   "name": "check addsup",
+   "start_time_unix_nano": 1797815516907660213,
+   "end_time_unix_nano": 1797815516908812055,
+   "attributes": {
+    "addsup.claims": 5
+   },
+   "events": [],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "5bdb3fe79c5a5774",
+   "parent_span_id": "9da803244531d5f3",
+   "name": "invoke_agent reviser",
+   "start_time_unix_nano": 1797815516909194624,
+   "end_time_unix_nano": 1797815516909380999,
+   "attributes": {
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "reviser",
+    "addsup.steps": 1,
+    "addsup.tool_calls": 0
+   },
+   "events": [],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  },
+  {
+   "trace_id": "94daca3fc51fc048de8b1cec3c519146",
+   "span_id": "092990d782a3647b",
+   "parent_span_id": "5bdb3fe79c5a5774",
+   "name": "chat fake(error_rate=0.3,seed=2)",
+   "start_time_unix_nano": 1797815516909208162,
+   "end_time_unix_nano": 1797815516909375089,
+   "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)",
+    "gen_ai.request.temperature": 0.0,
+    "addsup.thinking": false,
+    "addsup.step": 1,
+    "gen_ai.usage.input_tokens": 771,
+    "gen_ai.usage.output_tokens": 224,
+    "gen_ai.response.finish_reasons": [
+     "stop"
+    ],
+    "gen_ai.response.model": "fake(error_rate=0.3,seed=2)",
+    "addsup.cached": false
+   },
+   "events": [
+    {
+     "name": "gen_ai.input",
+     "time_ns": 1797815516909214438,
+     "attributes": {
+      "last": {
+       "role": "user",
+       "content": "Compare EXMP's FY2024 with the year before: revenue in both years, revenue growth, net margin and operating margin.\n\n```task\n{\n \"question_id\": \"demo-exmp-two\",\n \"company\": \"EXMP\",\n \"period\": \"FY2024\",\n \"as_of\": \"2025-06-30\",\n \"required\": [\n  {\n   \"metric\": \"revenue\",\n   \"period\": \"FY2024\"\n  },\n  {\n   \"metric\": \"revenue\",\n   \"period\": \"FY2023\"\n  },\n  {\n   \"metric\": \"revenue_growth\",\n   \"period\": \"FY2024\"\n  },\n  {\n   \"metric\": \"net_margin\",\n   \"period\": \"FY2024\"\n  },\n  {\n   \"metric\": \"operating_margin\",\n   \"period\": \"FY2024\"\n  }\n ]\n}\n```\n\n```draft\n{\"prose\": \"Figures for EXMP, from its filings. Revenue for FY2024 was $29.6 billion. Revenue for FY2023 was $20.9 billion. Revenue growth for FY2024 was 30.1%. Net margin for FY2024 was 15.4%. Operating margin for FY2024 was 19.7%.\", \"figures\": [{\"metric\": \"revenue\", \"period\": \"FY2024\", \"value\": \"29.6\", \"unit\": null, \"scale\": \"billion\", \"basis\": null, \"company\": null}, {\"metric\": \"revenue\", \"period\": \"FY2023\", \"value\": \"20.9\", \"unit\": null, \"scale\": \"billion\", \"basis\": null, \"company\": null}, {\"metric\": \"revenue_growth\", \"period\": \"FY2024\", \"value\": \"30.1\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}, {\"metric\": \"net_margin\", \"period\": \"FY2024\", \"value\": \"15.4\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}, {\"metric\": \"operating_margin\", \"period\": \"FY2024\", \"value\": \"19.7\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}]}\n```\n\n```report\n[{\"metric\": \"revenue\", \"period\": \"FY2024\", \"value\": \"29.6\", \"status\": \"contradicted\", \"reason\": \"value_mismatch\", \"expected\": \"27200000000\", \"basis\": \"restated\"}, {\"metric\": \"revenue\", \"period\": \"FY2023\", \"value\": \"20.9\", \"status\": \"verified\", \"reason\": \"match\", \"expected\": \"20900000000\", \"basis\": \"restated\"}, {\"metric\": \"revenue_growth\", \"period\": \"FY2024\", \"value\": \"30.1\", \"status\": \"verified\", \"reason\": \"match\", \"expected\": \"30.1435\", \"basis\": \"restated\"}, {\"metric\": \"net_margin\", \"period\": \"FY2024\", \"value\": \"15.4\", \"status\": \"verified\", \"reason\": \"match\", \"expected\": \"15.3676\", \"basis\": \"restated\"}, {\"metric\": \"operating_margin\", \"period\": \"FY2024\", \"value\": \"19.7\", \"status\": \"verified\", \"reason\": \"match\", \"expected\": \"19.6691\", \"basis\": \"restated\"}]\n```",
+       "tool_calls": [],
+       "tool_call_id": null,
+       "name": null
+      }
+     }
+    },
+    {
+     "name": "gen_ai.output",
+     "time_ns": 1797815516909374427,
+     "attributes": {
+      "message": {
+       "role": "assistant",
+       "content": "```json\n{\"prose\": \"Figures for EXMP, from its filings. Revenue for FY2024 was $27.2 billion. Revenue for FY2023 was $20.9 billion. Revenue growth for FY2024 was 30.1%. Net margin for FY2024 was 15.4%. Operating margin for FY2024 was 19.7%.\", \"figures\": [{\"metric\": \"revenue\", \"period\": \"FY2024\", \"value\": \"27.2\", \"unit\": null, \"scale\": \"billion\", \"basis\": null, \"company\": null}, {\"metric\": \"revenue\", \"period\": \"FY2023\", \"value\": \"20.9\", \"unit\": null, \"scale\": \"billion\", \"basis\": null, \"company\": null}, {\"metric\": \"revenue_growth\", \"period\": \"FY2024\", \"value\": \"30.1\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}, {\"metric\": \"net_margin\", \"period\": \"FY2024\", \"value\": \"15.4\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}, {\"metric\": \"operating_margin\", \"period\": \"FY2024\", \"value\": \"19.7\", \"unit\": null, \"scale\": \"one\", \"basis\": null, \"company\": null}]}\n```",
+       "tool_calls": [],
+       "tool_call_id": null,
+       "name": null
+      }
+     }
+    }
+   ],
+   "status": "OK",
+   "resource": {
+    "addsup.arm": "V5",
+    "addsup.question_id": "demo-exmp-two",
+    "gen_ai.request.model": "fake(error_rate=0.3,seed=2)"
+   }
+  }
+ ]
+}

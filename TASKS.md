@@ -197,7 +197,12 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 - [~] T402: API on the Space; nothing pasted is stored.
   Status: src/addsup/api.py (nothing stored, access log off), space/ Dockerfile and
     card; tests/test_api_mcp.py. The Space itself needs the owner's Hub account (H9).
-- [ ] T403: The site as in B3; first screen and facts history by the first release.
+- [~] T403: The site as in B3; first screen and facts history by the first release.
+  Status: Built on the demo snapshot: web/ (first screen, check, facts history, studies,
+    one recorded answer, developers), installable with an offline service worker; data
+    from scripts/build_site_data.py, which refuses a real snapshot without the T008
+    record (tests/test_site_data.py). Waiting: real snapshot (H6 network) and hosting
+    (H9).
 - [~] T404: MCP server as in B3; the conformance suite and the inspector in CI; `server.json`
   for the official registry.
   Status: src/addsup/mcp_server.py (5 read-only tools, stdio and stateless HTTP),
@@ -211,7 +216,10 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
   screenshots, a 90-second demo script, answers to ten likely questions.
 - [ ] T409: `docs/interview/` and five repair drills: five branches, each with one planted
   fault (as-of leak, tolerance, fiscal year, basis, token cap) and a failing test.
-- [ ] T410: Browser test with Playwright and an accessibility pass.
+- [x] T410: Browser test with Playwright and an accessibility pass.
+  Status: web/tests/site.test.mjs: 15 checks at 360 px and 1280 px, axe-core finds no
+    serious or critical violations, offline reload works; CI job 'site'. Screenshots in
+    docs/launch/screens/.
 - [ ] T411: The GitHub Action.
 - [ ] T412: Optional: a live analyst (arm V6) on a ZeroGPU Space; recorded runs otherwise.
 - [ ] T413: The environment of B3 with unit tests. No training here.

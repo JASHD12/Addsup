@@ -1,0 +1,443 @@
+{
+ "ticker": "JANR",
+ "name": "JANUARY RETAIL CO",
+ "cik": 1003,
+ "periods": {
+  "FY2022": {
+   "revenue": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "revenue",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "operating_income": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "operating_income",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "net_income": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "net_income",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "eps_diluted": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "eps_diluted",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "total_assets": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "total_assets",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "total_liabilities": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "total_liabilities",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shareholders_equity": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "shareholders_equity",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "operating_cash_flow": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "operating_cash_flow",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "cash": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "cash",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shares_outstanding": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "shares_outstanding",
+    "period": "FY2022",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   }
+  },
+  "FY2023": {
+   "revenue": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "revenue",
+    "period": "FY2023",
+    "tag": "Revenues",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "2250000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1003,
+       "tag": "Revenues",
+       "unit": "USD",
+       "start": "2023-01-01",
+       "end": "2023-12-30",
+       "value": "2250000000",
+       "accn": "0001003-24-000002",
+       "form": "10-K",
+       "filed": "2024-02-27",
+       "accepted": "2024-02-28T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1003/000100324000002/0001003-24-000002-index.htm",
+       "metric": "revenue",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001003-25-000003"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "operating_income": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "operating_income",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "net_income": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "net_income",
+    "period": "FY2023",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "90000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1003,
+       "tag": "NetIncomeLoss",
+       "unit": "USD",
+       "start": "2023-01-01",
+       "end": "2023-12-30",
+       "value": "90000000",
+       "accn": "0001003-24-000002",
+       "form": "10-K",
+       "filed": "2024-02-27",
+       "accepted": "2024-02-28T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1003/000100324000002/0001003-24-000002-index.htm",
+       "metric": "net_income",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001003-25-000003"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "eps_diluted": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "eps_diluted",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "total_assets": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "total_assets",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "total_liabilities": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "total_liabilities",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shareholders_equity": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "shareholders_equity",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "operating_cash_flow": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "operating_cash_flow",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "cash": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "cash",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shares_outstanding": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "shares_outstanding",
+    "period": "FY2023",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   }
+  },
+  "FY2024": {
+   "revenue": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "revenue",
+    "period": "FY2024",
+    "tag": "Revenues",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "2480000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1003,
+       "tag": "Revenues",
+       "unit": "USD",
+       "start": "2023-12-31",
+       "end": "2025-01-04",
+       "value": "2480000000",
+       "accn": "0001003-25-000003",
+       "form": "10-K",
+       "filed": "2025-03-04",
+       "accepted": "2025-03-05T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1003/000100325000003/0001003-25-000003-index.htm",
+       "metric": "revenue",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_income": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "operating_income",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "net_income": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "net_income",
+    "period": "FY2024",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "101000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1003,
+       "tag": "NetIncomeLoss",
+       "unit": "USD",
+       "start": "2023-12-31",
+       "end": "2025-01-04",
+       "value": "101000000",
+       "accn": "0001003-25-000003",
+       "form": "10-K",
+       "filed": "2025-03-04",
+       "accepted": "2025-03-05T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1003/000100325000003/0001003-25-000003-index.htm",
+       "metric": "net_income",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "eps_diluted": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "eps_diluted",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "total_assets": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "total_assets",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "total_liabilities": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "total_liabilities",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shareholders_equity": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "shareholders_equity",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "operating_cash_flow": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "operating_cash_flow",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "cash": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "cash",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   },
+   "shares_outstanding": {
+    "company": "JANR",
+    "cik": 1003,
+    "metric": "shares_outstanding",
+    "period": "FY2024",
+    "tag": null,
+    "unit": null,
+    "as_of": null,
+    "versions": [],
+    "message": "no filed value for this metric and period"
+   }
+  }
+ }
+}

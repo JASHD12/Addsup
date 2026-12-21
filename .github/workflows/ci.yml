@@ -60,3 +60,26 @@ jobs:
           npx -y @modelcontextprotocol/inspector@2.20.0 --cli http://127.0.0.1:8765/mcp \
             --transport http --method tools/list > tools.json
           python3 -c "import json; t=json.load(open('tools.json'))['tools']; assert len(t)==5, t"
+
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install
+        run: |
+          uv sync --locked
+          cd web/tests && npm ci && npx playwright install --with-deps chromium
+      - name: Start the site (demo snapshot)
+        run: |
+          ADDSUP_SNAPSHOT=demo uv run uvicorn addsup.api:app --port 7860 &
+          for i in $(seq 30); do curl -s -o /dev/null http://127.0.0.1:7860/api/health && break; sleep 1; done
+      - name: Browser and accessibility test (T410)
+        working-directory: web/tests
+        run: node site.test.mjs

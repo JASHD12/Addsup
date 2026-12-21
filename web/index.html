@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AddsUp: check the numbers against the filings</title>
+  <meta name="description" content="Checks every number a text states about a US listed company against what the company filed with the SEC.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1f3a2e">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <span class="brand">AddsUp</span>
+    <nav aria-label="Sections">
+      <a href="#check">Check</a>
+      <a href="#facts">Facts</a>
+      <a href="#studies">Studies</a>
+      <a href="#answer">One answer</a>
+      <a href="#developers">Developers</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="first" aria-labelledby="first-title">
+      <h1 id="first-title">One figure, two true values</h1>
+      <p id="first-note" class="note" hidden></p>
+      <p class="lede" id="first-label">Loading…</p>
+      <div class="pair" id="first-values"></div>
+      <p>Both values were filed by the company. Which one a sentence means decides whether
+        it is right. AddsUp checks each number against every filed version and says which
+        one it matches.</p>
+    </section>
+
+    <section id="check" aria-labelledby="check-title">
+      <h2 id="check-title">Check a text</h2>
+      <form id="check-form">
+        <label for="check-company">Company (ticker or CIK)</label>
+        <input id="check-company" name="company" required autocomplete="off" placeholder="EXMP">
+        <label for="check-text">Text</label>
+        <textarea id="check-text" name="text" rows="5" required maxlength="50000"
+          placeholder="Paste a paragraph about the company"></textarea>
+        <button type="submit">Check the numbers</button>
+        <p class="small">Nothing you paste is stored or logged. AddsUp gives no investment advice.</p>
+      </form>
+      <div id="check-result" aria-live="polite"></div>
+    </section>
+
+    <section id="facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">A company's facts, with their history</h2>
+      <p id="facts-note" class="note" hidden></p>
+      <div class="row">
+        <label for="facts-company">Company</label>
+        <select id="facts-company"></select>
+        <label for="facts-period">Fiscal year</label>
+        <select id="facts-period"></select>
+      </div>
+      <div id="facts-table" aria-live="polite"></div>
+    </section>
+
+    <section id="studies" aria-labelledby="studies-title">
+      <h2 id="studies-title">The three studies</h2>
+      <div id="studies-body"></div>
+      <ol class="plain">
+        <li><strong>Study 1.</strong> Does the way an answer is produced (one agent, a team, a
+          debate, a vote, a review, a checker, numbers by reference) change how many of its
+          numbers contradict the filings?</li>
+        <li><strong>Study 2.</strong> Can a small trained model link a number in text to the
+          filed fact it states better than rules and public models?</li>
+        <li><strong>Study 3.</strong> What does serving the study model on a free GPU cost,
+          and what does quantisation do to its numbers?</li>
+      </ol>
+    </section>
+
+    <section id="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title">One answer, step by step</h2>
+      <p id="answer-note" class="note" hidden></p>
+      <div id="answer-body"></div>
+    </section>
+
+    <section id="developers" aria-labelledby="dev-title">
+      <h2 id="dev-title">For developers</h2>
+      <h3>Command line</h3>
+      <pre tabindex="0"><code>pip install addsup
+addsup history EXMP eps_diluted FY2024 --snapshot demo
+addsup verify --company EXMP --snapshot demo --file report.md</code></pre>
+      <h3>MCP</h3>
+      <pre tabindex="0"><code>{"mcpServers": {"addsup": {"command": "uvx", "args": ["addsup", "mcp"]}}}</code></pre>
+      <h3>HTTP</h3>
+      <pre tabindex="0"><code>POST /api/verify/text  {"text": "...", "company": "EXMP"}</code></pre>
+      <h3>GitHub Action</h3>
+      <pre tabindex="0"><code>- uses: JASHD12/Addsup/action@main
+  with:
+    files: "reports/*.md"</code></pre>
+      <p><a href="https://github.com/JASHD12/Addsup">Code, method and records</a> ·
+        <a href="https://github.com/JASHD12/Addsup/blob/main/docs/HOW_THIS_WAS_BUILT.md">How this was built</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="small">Data: SEC EDGAR XBRL company facts. AddsUp is not investment advice and
+      makes no recommendation.</p>
+  </footer>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

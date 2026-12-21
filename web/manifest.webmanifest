@@ -1,0 +1,13 @@
+{
+  "name": "AddsUp",
+  "short_name": "AddsUp",
+  "description": "Checks numbers about US listed companies against their SEC filings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfbf8",
+  "theme_color": "#1f3a2e",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

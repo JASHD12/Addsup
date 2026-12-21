@@ -1,0 +1,12 @@
+{
+  "name": "addsup-site-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node site.test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "1.63.0"
+  }
+}

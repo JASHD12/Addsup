@@ -84,10 +84,16 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 - [x] T105: Bodies of `versions.py`, `match.py`, `derive.py`, `tolerance.py` (the last one
   only if H15 is not taken).
   Status: 2026-12-21: all tests pass; H15 not taken, tolerance.py written by the agent.
-- [ ] T106: `verify/extract.py`: `from_figures` (no model) and `from_text` (model with a JSON
+- [x] T106: `verify/extract.py`: `from_figures` (no model) and `from_text` (model with a JSON
   schema, plus a number scan so that every number, also one written out in words, is in
   a claim or listed as unbound).
-- [ ] T107: `verify/report.py` and the CLI.
+  Status: 2026-12-21: verify/extract.py (from_figures, from_text_rules without a model,
+    from_text with a model under a JSON schema plus the number scan, numbers in words
+    with a scale); tests/test_extract.py.
+- [x] T107: `verify/report.py` and the CLI.
+  Status: 2026-12-21: verify/report.py (text, markdown, JSON) and the CLI: facts,
+    history, verify, verify-claims, link; tests/test_cli.py on the demo data. study run
+    arrives with T211.
 - [ ] T108: `study/seeded/`: 1,000 sentences built from facts, half changed in six known ways
   (digit, scale, period, company, basis, sign). Detection and false-alarm rates with
   intervals for our checker, `crossfoot`, `numaudit` and the open model as a judge.

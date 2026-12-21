@@ -135,6 +135,30 @@ async function studies() {
   }
 }
 
+const fmt = (x, d = 2) => (x === null || x === undefined ? "–" : Number(x).toFixed(d));
+
+async function serving() {
+  const d = await getJSON("data/serving.json").catch(() => ({ rows: [], note: "", limit: "" }));
+  note("#serving-note", d.note);
+  const body = $("#serving-body");
+  if (!d.rows.length) return;
+  body.append(el("p", { class: "small" }, d.limit));
+  const head = ["Setting", "Model", "GPU", "Parallel", "TTFT p50 / p95 / p99 (s)", "Tokens/s", "Good answers/h", "Cost per 1,000 good", "Record"];
+  const rows = d.rows.map((r) => el("tr", {},
+    el("th", { scope: "row" }, [r.engine, ...Object.entries(r.settings).map(([k, v]) => `${k}=${v}`), r.shape, r.bucket].filter(Boolean).join(", ")),
+    el("td", {}, r.model ?? "–"),
+    el("td", {}, `${r.gpu ?? "–"}, ${r.date}`),
+    el("td", {}, String(r.concurrency ?? "–")),
+    el("td", {}, r.ttft_s ? `${fmt(r.ttft_s.p50)} / ${fmt(r.ttft_s.p95)} / ${fmt(r.ttft_s.p99)}` : "–"),
+    el("td", {}, fmt(r.tokens_per_second, 1)),
+    el("td", {}, fmt(r.good_per_hour, 0)),
+    el("td", {}, fmt(r.cost_per_1000_good)),
+    el("td", { class: "small" }, r.record)));
+  body.append(el("div", { class: "scroll", tabindex: "0", role: "region", "aria-label": "Study 3 results" }, el("table", {},
+    el("thead", {}, el("tr", {}, ...head.map((h) => el("th", { scope: "col" }, h)))),
+    el("tbody", {}, ...rows))));
+}
+
 function span(s, children) {
   const a = s.attributes ?? {};
   const bits = [s.name];
@@ -171,4 +195,5 @@ firstScreen();
 checkForm();
 facts();
 studies();
+serving();
 answer();

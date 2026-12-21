@@ -7,7 +7,8 @@
 the candidate model with ``--dtype=half`` (a T4 has no bfloat16) and measures tokens per
 second at 1 and 8 parallel requests. The fallbacks of T007 are separate tasks:
 ``vllm-pilot --vllm-version 0.32.0`` and ``llamacpp-pilot``. ``study1`` is the main run of
-Study 1 (T306), only after the registration tag.
+Study 1 (T306), only after the registration tag. ``serving --comparison <name>`` runs one
+comparison of Study 3 (T603 to T606), only after its tag.
 """
 
 from __future__ import annotations
@@ -293,8 +294,282 @@ def linker(args: argparse.Namespace) -> dict[str, Any]:
     }
 
 
+# Study 3 (T603 to T606)
+
+COMPARISONS = ("precision", "capacity", "prefix", "constrained", "engines")
+LLAMACPP_TAG = "b13559"  # latest llama.cpp release tag on 21 December 2026
+
+
+def vllm_cmd(model: str, revision: str, max_len: int, port: int, extra: list[str]) -> list[str]:
+    cmd = [
+        sys.executable,
+        "-m",
+        "vllm.entrypoints.openai.api_server",
+        "--model",
+        model,
+        "--dtype",
+        "half",
+        "--max-model-len",
+        str(max_len),
+        "--port",
+        str(port),
+        "--gpu-memory-utilization",
+        "0.9",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "hermes",
+        "--seed",
+        "0",
+        *extra,
+    ]
+    if revision:
+        cmd += ["--revision", revision]
+    return cmd
+
+
+def llamacpp_cmd(gguf: str, max_len: int, port: int, parallel: int = 8) -> list[str]:
+    return [
+        "llama.cpp/build/bin/llama-server",
+        "-m",
+        gguf,
+        "--port",
+        str(port),
+        "-ngl",
+        "99",
+        "-c",
+        str(max_len * parallel),
+        "-np",
+        str(parallel),
+        "--jinja",
+        "--seed",
+        "0",
+    ]
+
+
+def serving_plan(args: argparse.Namespace) -> list[dict[str, Any]]:
+    """The server settings of one comparison and the measurements under each.
+
+    Each step: ``name``, ``engine``, ``server`` (command), ``gguf`` (file to fetch, or
+    empty) and ``measures`` (argument lists for ``scripts.serving``). Pure, so the plan is
+    tested without a GPU."""
+    port = 8000
+    url = f"http://127.0.0.1:{port}/v1"
+    rec = str(Path(args.out) / "records")
+    replay = str(Path(args.snapshot) / "replay.jsonl")
+    model = f"{args.model}@{args.revision}" if args.revision else args.model
+    common = [
+        "--url",
+        url,
+        "--records",
+        rec,
+        "--hourly-price",
+        str(args.hourly_price),
+        "--price-source",
+        args.price_source,
+        "--deadline",
+        str(args.deadline),
+    ]
+
+    def replay_m(name: str, engine: str, served: str, *extra: str) -> list[str]:
+        return [
+            "replay",
+            *common,
+            "--model",
+            served,
+            "--engine",
+            engine,
+            "--replay",
+            replay,
+            "--setting",
+            f"comparison={args.comparison}",
+            "--setting",
+            f"config={name}",
+            *extra,
+        ]
+
+    def e2e_m(name: str, engine: str, served: str) -> list[str]:
+        return [
+            "e2e",
+            *common,
+            "--model",
+            served,
+            "--engine",
+            engine,
+            "--snapshot",
+            args.snapshot,
+            "--questions",
+            args.questions,
+            "--study",
+            args.study,
+            "--concurrency",
+            "4",
+            "--setting",
+            f"comparison={args.comparison}",
+            "--setting",
+            f"config={name}",
+        ]
+
+    def vllm(name: str, extra: list[str], served_model: str = "") -> dict[str, Any]:
+        m = served_model or args.model
+        return {
+            "name": name,
+            "engine": "vllm",
+            "server": vllm_cmd(m, "" if served_model else args.revision, args.max_len, port, extra),
+            "served": m if served_model else model,
+            "gguf": "",
+        }
+
+    def gguf(name: str, file: str) -> dict[str, Any]:
+        return {
+            "name": name,
+            "engine": "llamacpp",
+            "server": llamacpp_cmd(f"models/{file}", args.max_len, port),
+            "served": f"{args.gguf_repo}/{file}",
+            "gguf": file,
+        }
+
+    c = args.comparison
+    steps: list[dict[str, Any]] = []
+    if c == "precision":
+        steps.append(vllm("fp16", []))
+        if args.awq_model:
+            steps.append(vllm("awq4", ["--quantization", "awq"], args.awq_model))
+        for q, f in _ggufs(args.gguf_files):
+            steps.append(gguf(q, f))
+        for st in steps:
+            st["measures"] = [
+                e2e_m(st["name"], st["engine"], st["served"]),
+                replay_m(st["name"], st["engine"], st["served"], "--concurrency", "4"),
+            ]
+    elif c == "capacity":
+        st = vllm("fp16", [])
+        st["measures"] = [
+            ["capacity", *replay_m("fp16", "vllm", st["served"])[1:], "--shape", "mixed"]
+        ]
+        steps.append(st)
+    elif c == "prefix":
+        for name, flag in (
+            ("prefix-on", "--enable-prefix-caching"),
+            ("prefix-off", "--no-enable-prefix-caching"),
+        ):
+            st = vllm(name, [flag])
+            st["measures"] = [
+                replay_m(name, "vllm", st["served"], "--shape", sh, "--concurrency", "4")
+                for sh in ("repeated", "mixed")
+            ]
+            steps.append(st)
+    elif c == "constrained":
+        st = vllm("fp16", [])
+        st["measures"] = [
+            replay_m(
+                f"constraint-{k}",
+                "vllm",
+                st["served"],
+                "--constrained-only",
+                "--constraint",
+                k,
+                "--concurrency",
+                "4",
+            )
+            for k in ("free", "json", "grammar")
+        ]
+        steps.append(st)
+    elif c == "engines":
+        st = vllm("vllm-fp16", [])
+        same = [f for q, f in _ggufs(args.gguf_files) if q == "f16"]
+        steps.append(st)
+        if same:
+            steps.append(gguf("llamacpp-f16", same[0]))
+        for st in steps:
+            st["measures"] = [
+                replay_m(st["name"], st["engine"], st["served"], "--concurrency", str(n))
+                for n in (1, 8)
+            ] + [e2e_m(st["name"], st["engine"], st["served"])]
+    else:
+        raise ValueError(c)
+    return steps
+
+
+def _ggufs(spec: str) -> list[tuple[str, str]]:
+    """``q8_0=file.gguf,q5_k_m=file.gguf`` to pairs."""
+    out = []
+    for part in filter(None, spec.split(",")):
+        q, _, f = part.partition("=")
+        out.append((q, f))
+    return out
+
+
+def serving(args: argparse.Namespace) -> dict[str, Any]:
+    """One comparison of Study 3 on the free card, after the registration tag."""
+    plan = serving_plan(args)
+    pins = ["-e", "."]
+    if any(st["engine"] == "vllm" for st in plan):
+        pins.insert(0, f"vllm=={args.vllm_version}" if args.vllm_version else "vllm")
+    install = run([sys.executable, "-m", "pip", "install", "-q", *pins], timeout=2400)
+    result: dict[str, Any] = {
+        "task": "serving",
+        "comparison": args.comparison,
+        "model": args.model,
+        "revision": args.revision,
+        "install_tail": install[-1500:],
+        "steps": [],
+        **gpu_info(),
+    }
+    if any(st["engine"] == "llamacpp" for st in plan):
+        result["llamacpp"] = LLAMACPP_TAG
+        result["llamacpp_build"] = run(
+            [
+                "bash",
+                "-c",
+                f"git clone --depth 1 --branch {LLAMACPP_TAG} "
+                "https://github.com/ggml-org/llama.cpp && cmake -S llama.cpp -B llama.cpp/build "
+                "-DGGML_CUDA=ON && cmake --build llama.cpp/build -j --target llama-server",
+            ],
+            timeout=3600,
+        )[-1500:]
+    for st in plan:
+        if st["gguf"]:
+            run(
+                [
+                    sys.executable,
+                    "-c",
+                    "import sys; from huggingface_hub import hf_hub_download as d; "
+                    "d(sys.argv[1], sys.argv[2], revision=sys.argv[3] or None, local_dir='models')",
+                    args.gguf_repo,
+                    st["gguf"],
+                    args.gguf_revision,
+                ],
+                timeout=3600,
+            )
+        log = Path(args.out) / f"server-{st['name']}.log"
+        server = subprocess.Popen(
+            st["server"],
+            stdout=open(log, "w"),  # noqa: SIM115 - lives with the server
+            stderr=subprocess.STDOUT,
+        )
+        step: dict[str, Any] = {"name": st["name"], "engine": st["engine"], "runs": []}
+        try:
+            ready = (
+                "http://127.0.0.1:8000/v1/models"
+                if st["engine"] == "vllm"
+                else ("http://127.0.0.1:8000/health")
+            )
+            if not wait_ready(ready):
+                step["error"] = f"server did not start; see {log.name}"
+            else:
+                for m in st["measures"]:
+                    out = run([sys.executable, "-m", "scripts.serving", *m], timeout=4 * 3600)
+                    step["runs"].append(out[-1000:])
+        finally:
+            server.terminate()
+            server.wait(timeout=120)
+        result["steps"].append(step)
+    return result
+
+
 TASKS: dict[str, Callable[[argparse.Namespace], dict[str, Any]]] = {
     "linker": linker,
+    "serving": serving,
     "smoke": smoke,
     "vllm-pilot": vllm_pilot,
     "llamacpp-pilot": llamacpp_pilot,
@@ -319,6 +594,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--arms", default="")
     ap.add_argument("--dev", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--comparison", choices=COMPARISONS, default="precision")
+    ap.add_argument("--awq-model", default="", help="pinned 4-bit AWQ id of the same model")
+    ap.add_argument("--gguf-repo", default="")
+    ap.add_argument("--gguf-revision", default="")
+    ap.add_argument("--gguf-files", default="", help="q8_0=a.gguf,q5_k_m=b.gguf,...")
+    ap.add_argument("--study", default="data/companies/companies.csv")
+    ap.add_argument("--deadline", type=float, default=120.0)
+    ap.add_argument("--hourly-price", type=float, default=0.0)
+    ap.add_argument("--price-source", default="")
     args = ap.parse_args(argv)
     started = datetime.now(UTC)
     result = TASKS[args.task](args)

@@ -313,13 +313,34 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 
 ## M6 Serving (Study 3)
 
-- [ ] T601: The replay set.
-- [ ] T602: The wrapper and its failure tests.
-- [ ] T603: Precision.
-- [ ] T604: Capacity.
-- [ ] T605: Prefix caching and constrained output.
-- [ ] T606: Engines.
-- [ ] T607: `docs/SERVING.md` and the page on the site.
+- [~] T601: The replay set.
+  Status: src/addsup/serving/replay.py records V1 and V6 requests from development
+    companies (study companies refused) and shapes them repeated, mixed and burst;
+    scripts/serving.py record. tests/test_serving_replay.py. Waiting: the recording on
+    the real model (after H7).
+- [x] T602: The wrapper and its failure tests.
+  Status: src/addsup/serving/wrapper.py: bounded queue with plain 503 overload answer,
+    deadlines (504 or a final error event), cancellation that closes the upstream
+    stream, Supervisor restarts. tests/test_serving_wrapper.py against a fake streaming
+    server.
+- [~] T603: Precision.
+  Status: src/addsup/serving/bench.py (replay and end-to-end measures, cost per 1,000
+    good answers), scripts/serving.py, gpu/run.py serving --comparison (plan tested in
+    tests/test_gpu_path.py); tests/test_serving_bench.py offline. Waiting: the free-GPU
+    run after prereg-study3 (H7, H3).
+- [~] T604: Capacity.
+  Status: same code as T603, `gpu/run.py serving --comparison capacity`. Waiting: the
+    free-GPU run after prereg-study3 (H7, H3).
+- [~] T605: Prefix caching and constrained output.
+  Status: same code as T603, `gpu/run.py serving --comparison prefix` and `constrained`.
+    Waiting: the free-GPU run after prereg-study3 (H7, H3).
+- [~] T606: Engines.
+  Status: same code as T603, `gpu/run.py serving --comparison engines`. Waiting: the
+    free-GPU run after prereg-study3 (H7, H3).
+- [~] T607: `docs/SERVING.md` and the page on the site.
+  Status: docs/SERVING.md (method, no numbers); site section reads web/data/serving.json
+    built from serving records only (tests/test_site_data.py, web/tests). Waiting:
+    results.
 
 ## M7 After launch, behind gates
  The owner picks at most two of T701 to T706 (H19).

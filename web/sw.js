@@ -1,8 +1,8 @@
 // Offline: the site and its recorded data are cached; checking a text needs the API.
-const CACHE = "addsup-v1";
+const CACHE = "addsup-v2";
 const FILES = [
   "./", "index.html", "style.css", "app.js", "icon.svg", "manifest.webmanifest",
-  "data/first_screen.json", "data/companies.json", "data/studies.json", "data/answer.json",
+  "data/first_screen.json", "data/companies.json", "data/studies.json", "data/answer.json", "data/serving.json",
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));

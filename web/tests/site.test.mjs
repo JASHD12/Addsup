@@ -79,6 +79,12 @@ try {
       await page.waitForSelector("#answer-body details");
     });
 
+    await check(`${label}: Study 3 says it has not run, with no number`, async () => {
+      const t = await page.textContent("#serving-note");
+      assert.match(t, /has not run yet/);
+      assert.equal(await page.locator("#serving-body table").count(), 0);
+    });
+
     await check(`${label}: no serious or critical accessibility violations`, async () => {
       const v = (await axe(page)).filter((x) => x.impact === "serious" || x.impact === "critical");
       assert.deepEqual(v, []);

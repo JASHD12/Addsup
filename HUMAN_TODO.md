@@ -9,6 +9,12 @@ items itself. "You" means the owner.
 Items the agent is blocked on today, newest first. The owner moves an item to "Done" with
 the date.
 
+- Study 3 inputs (T603 to T606), before its main run: (a) the 4-bit AWQ checkpoint and
+  the GGUF repository (16, 8, 5 and 4-bit files) of the Study 1 model, each at a pinned
+  revision, or a decision that the agent picks and pins them; (b) the public hourly price
+  of a T4 and its source, for cost per 1,000 good answers (`--hourly-price`,
+  `--price-source`); (c) the Kaggle data source holding `replay.jsonl` and the snapshot.
+  llama.cpp is pinned to release tag `b13559`, the latest on 21 December 2026.
 - H9 and H3, PyPI (T405): create the PyPI project `addsup`, add a trusted publisher for
   `jashd12/addsup`, workflow `release.yml`, environment `pypi`, and create that
   environment in the repository settings. Then a release is: set the version in

@@ -38,6 +38,14 @@ No record yet.
 
 No record yet.
 
-## Study 3: serving (M6)
+## Study 3: good answers end to end (M6)
+
+No record yet.
+
+## Study 3: capacity (T604)
+
+No record yet.
+
+## Study 3: replays (T603, T605, T606)
 
 No record yet.

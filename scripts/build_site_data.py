@@ -92,12 +92,61 @@ def recorded_answer(service: Service) -> dict[str, Any]:
     }
 
 
+SERVING_LIMIT = "A T4 is a 2018 card with no bfloat16 and no FP8; these results describe this card."
+
+
+def serving_page(root: Path | None) -> dict[str, Any]:
+    """T607: Study 3 rows from the serving records only (rule 4). Dry-run records are
+    never shown."""
+    rows: list[dict[str, Any]] = []
+    if root is not None:
+        for path in sorted(root.glob("serving-*/*.json")):
+            if "dryrun" in path.parts:
+                continue
+            rec = read_record(path)
+            d, inp = rec["data"], rec.get("inputs", {})
+            base = {
+                "record": path.as_posix(),
+                "kind": rec["kind"],
+                "date": str(rec.get("created", ""))[:10],
+                "model": inp.get("model"),
+                "engine": inp.get("engine"),
+                "gpu": inp.get("gpu"),
+                "settings": inp.get("settings", {}),
+                "price_source": inp.get("price_source", ""),
+            }
+            points = d.get("points") if rec["kind"] == "serving-capacity" else [d]
+            for pt in points or []:
+                rows.append(
+                    {
+                        **base,
+                        "shape": inp.get("shape"),
+                        "bucket": pt.get("bucket", inp.get("bucket")),
+                        "concurrency": pt.get("concurrency"),
+                        "ttft_s": pt.get("ttft_s"),
+                        "between_tokens_s": pt.get("between_tokens_s"),
+                        "tokens_per_second": pt.get("tokens_per_second"),
+                        "good_per_hour": pt.get("good_per_hour"),
+                        "cost_per_1000_good": pt.get("cost_per_1000_good"),
+                        "contradicted_share": pt.get("contradicted_share"),
+                        "invalid": pt.get("invalid"),
+                        "timeouts": pt.get("timeouts"),
+                    }
+                )
+    return {
+        "note": "" if rows else "Study 3 has not run yet. Results appear here with their records.",
+        "limit": SERVING_LIMIT,
+        "rows": rows,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--snapshot", default="demo")
     p.add_argument("--first-screen", type=Path, help="the T008 record (real snapshots)")
     p.add_argument("--out", type=Path, default=Path("web/data"))
     p.add_argument("--companies", default="", help="tickers for offline fact pages")
+    p.add_argument("--records", type=Path, default=None, help="study/records, for Study 3")
     args = p.parse_args(argv)
     demo = args.snapshot == "demo"
     if not demo and args.first_screen is None:
@@ -127,6 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     for t in tickers:
         dump(f"facts/{t}.json", company_facts(service, t))
     dump("answer.json", recorded_answer(service))
+    dump("serving.json", serving_page(args.records))
     if not (out / "studies.json").exists():
         dump(
             "studies.json",

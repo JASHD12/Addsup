@@ -23,7 +23,9 @@ KINDS = [
     ("analysis", "Study 1: arms and contrasts (T306)"),
     ("refusal", "Refusal check (T401)"),
     ("linker-eval", "Study 2: the linker (M5)"),
-    ("serving", "Study 3: serving (M6)"),
+    ("serving-e2e", "Study 3: good answers end to end (M6)"),
+    ("serving-capacity", "Study 3: capacity (T604)"),
+    ("serving-replay", "Study 3: replays (T603, T605, T606)"),
 ]
 MAX_LINES = 40
 

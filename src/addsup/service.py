@@ -8,7 +8,7 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel
 
@@ -22,6 +22,9 @@ from addsup.verify.extract import JsonModel, from_figures, from_text, from_text_
 from addsup.verify.match import Checker
 from addsup.verify.report import Report, build_report
 from addsup.verify.resolve import Resolver, fact_ref
+
+if TYPE_CHECKING:
+    from addsup.linker.model import TieBreaker
 
 DEFAULT_SNAPSHOT = Path("data/snapshot/latest")
 
@@ -163,16 +166,23 @@ class Service:
         as_of: datetime | None = None,
         model: JsonModel | None = None,
         basis: BasisRequest | None = None,
+        tiebreak: TieBreaker | None = None,
     ) -> Report:
+        """``tiebreak``: the trained linker for numbers the rules left unbound (T508); it is
+        passed only when the registered win rule said so, and its claims say so."""
         ext = (
             from_text(text, model, company, period)
             if model is not None
             else from_text_rules(text, company, period, self.companies)
         )
         checker = Checker(self.store, self.companies)
-        return build_report(
-            checker.check_all(ext.claims, as_of, basis),
-            ext.unbound,
-            snapshot=self.snapshot,
-            as_of=as_of,
-        )
+        verdicts = checker.check_all(ext.claims, as_of, basis)
+        unbound = ext.unbound
+        if tiebreak is not None:
+            linked, unbound = tiebreak.link(self, text, unbound, company, as_of)
+            verdicts += [
+                v.model_copy(update={"note": "bound by the linker model, not by the rules"})
+                for v in checker.check_all(linked, as_of, basis)
+            ]
+            verdicts.sort(key=lambda v: v.claim.span.start if v.claim.span else 0)
+        return build_report(verdicts, unbound, snapshot=self.snapshot, as_of=as_of)

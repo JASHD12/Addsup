@@ -279,14 +279,37 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
     bootstrap over companies, top-5, latency, paired difference, conformal threshold,
     the win rule. tests/test_linker_eval.py (9). Waiting: the data (T501) and the
     registered model names.
-- [ ] T503: Training code with the seven kinds of hard negatives.
-- [ ] T504: Continued pretraining and the number-shape variant.
-- [ ] T505: The 17M encoder from scratch: tokenizer, pretraining, fine-tuning.
-- [ ] T506: The registered runs on the free GPU, curves in Trackio.
-- [ ] T507: Evaluation: unseen companies and years, V6 sentences, accuracy at the conformal
+- [~] T503: Training code with the seven kinds of hard negatives.
+  Status: src/addsup/linker/train.py: the seven kinds of hard negatives, examples, bi-
+    encoder (MultipleNegativesRankingLoss) and cross-encoder (BinaryCrossEntropyLoss)
+    training on sentence-transformers 6.3 (API checked against the 6.3.0 wheel),
+    imported only on the GPU machine. tests/test_linker_train.py. Waiting: data (T501)
+    and free GPU hours (H3).
+- [~] T504: Continued pretraining and the number-shape variant.
+  Status: Continued MLM pretraining (pretrain_mlm), number-shape tokens (number_shape,
+    shape_tokens), the registered 2 x 2 x 3 grid (grid). Waiting: the runs (T506).
+- [~] T505: The 17M encoder from scratch: tokenizer, pretraining, fine-tuning.
+  Status: From scratch: train_tokenizer (WordPiece on filings text) and pretrain_mlm
+    with from_scratch (the public 17M encoder's config, fresh weights); revisions pinned
+    in study/linker_models.yaml. Waiting: the runs (T506).
+- [~] T506: The registered runs on the free GPU, curves in Trackio.
+  Status: gpu/run.py task 'linker' (pinned sentence-transformers 6.3.0, onnxruntime
+    1.32.0, Trackio curves through report_to) runs scripts/linker_run.py train and
+    evaluate and writes records. Waiting: Kaggle account (H3), approval to start
+    workflows (H3), the registration tag (H7).
+- [~] T507: Evaluation: unseen companies and years, V6 sentences, accuracy at the conformal
   threshold, CPU latency.
-- [ ] T508: The decision by the win rule; export, model card and integration, or the negative
+  Status: scripts/linker_run.py evaluate (unseen companies and later years, bootstrap
+    over companies, paired difference, conformal threshold calibrated on later years)
+    and latency (8-bit ONNX on two CPU threads); src/addsup/linker/model.py two-stage
+    ranker. The V6 sentence set comes from Study 1's V6 traces once they exist. Waiting:
+    runs.
+- [~] T508: The decision by the win rule; export, model card and integration, or the negative
   result.
+  Status: decide() and scripts/linker_run.py decide (win rule from records only),
+    export_onnx (sentence-transformers 6.3 dynamic 8-bit), TieBreaker in
+    Service.verify_text behind the conformal threshold (off unless passed; verdicts say
+    the linker bound them), Hub model bundle (T406). Waiting: the decision's records.
 
 ## M6 Serving (Study 3)
 

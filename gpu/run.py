@@ -230,7 +230,71 @@ def llamacpp_pilot(args: argparse.Namespace) -> dict[str, Any]:
     return {"task": "llamacpp-pilot", "note": "fallback 2 of T007; not run yet", **gpu_info()}
 
 
+def linker(args: argparse.Namespace) -> dict[str, Any]:
+    """T506: one registered linker run (train, then evaluate against the baselines), with
+    curves in Trackio. The data set comes in as a Kaggle data source (``--snapshot`` is its
+    directory); ``--model`` is the base encoder id and ``--revision`` its pinned revision."""
+    pins = [
+        "sentence-transformers==6.3.0",
+        "datasets",
+        "tokenizers",
+        "trackio",
+        "onnxruntime==1.32.0",
+        "onnx",
+    ]
+    install = run([sys.executable, "-m", "pip", "install", "-q", *pins, "-e", "."], timeout=2400)
+    out = str(Path(args.out) / "run")
+    flags = args.arms.split(",") if args.arms else []
+    train = [
+        sys.executable,
+        "-m",
+        "scripts.linker_run",
+        "train",
+        "--data",
+        args.snapshot,
+        "--out",
+        out,
+        "--base",
+        args.model,
+        "--revision",
+        args.revision,
+        "--seed",
+        str(args.seed),
+    ]
+    train += [f"--{f}" for f in flags if f in ("shapes", "cpt", "scratch")]
+    log = run(train, timeout=8 * 3600)
+    ev = run(
+        [
+            sys.executable,
+            "-m",
+            "scripts.linker_run",
+            "evaluate",
+            "--data",
+            args.snapshot,
+            "--ranker",
+            "rules",
+            "--ranker",
+            "bm25",
+            "--ranker",
+            f"linker:{out}",
+            "--base-model",
+            f"{args.model}@{args.revision}",
+            "--records",
+            str(Path(args.out) / "records"),
+        ],
+        timeout=4 * 3600,
+    )
+    return {
+        "task": "linker",
+        "install_tail": install[-1500:],
+        "train_tail": log[-3000:],
+        "eval_tail": ev[-3000:],
+        **gpu_info(),
+    }
+
+
 TASKS: dict[str, Callable[[argparse.Namespace], dict[str, Any]]] = {
+    "linker": linker,
     "smoke": smoke,
     "vllm-pilot": vllm_pilot,
     "llamacpp-pilot": llamacpp_pilot,
@@ -254,6 +318,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cap", type=int, default=12_000)
     ap.add_argument("--arms", default="")
     ap.add_argument("--dev", action="store_true")
+    ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args(argv)
     started = datetime.now(UTC)
     result = TASKS[args.task](args)

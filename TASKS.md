@@ -7,7 +7,7 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 
 ## M0 Foundations
 
-- [ ] T001: Related work, before any code. Read: VeriFin (2608.10213), FinVerify (2611.20423),
+- [~] T001: Related work, before any code. Read: VeriFin (2608.10213), FinVerify (2611.20423),
   AUDITFLOW (2606.03031), FinVeriQA (2611.25071), Show Your Work (2611.24990) with its
   protocol, "The Cost of Consensus" (2605.00914), AlphaAgents (2508.11152), the
   token-matched vote study on the Hugging Face blog (11 December 2026), self-review
@@ -21,17 +21,24 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
   and two quantisation studies (ACL Anthology 2025.emnlp-main.479 and
   2026.uncertainlp-main.37). Done when `docs/RELATED_WORK.md` ends with one of: "open",
   "answered by X: we replicate with new factors", "stop and ask".
+  Status: 2026-12-21: docs/RELATED_WORK.md ends with "open". Provisional: ten papers
+    (2612.13402 and SSRN 7415198 among them) could not be opened; finish when arXiv and
+    SSRN are reachable.
 - [x] T002: Skeleton: `AGENTS.md` with the rules of B2, `TASKS.md`, `HUMAN_TODO.md`,
   `THIRD_PARTY.md`, MIT licence, CI with tests and lint and no secrets.
   Done 2026-12-21: files present; `tests/test_skeleton.py` checks them and that CI uses no
   secret. CI has not run on GitHub yet (first push).
-- [ ] T003: `docs/DATA.md`: for the SEC, Kaggle, the Hub and each reused project, what the
+- [~] T003: `docs/DATA.md`: for the SEC, Kaggle, the Hub and each reused project, what the
   terms allow, each with a quoted sentence, a link and the date read.
+  Status: 2026-12-21: docs/DATA.md has quotes for the Hub and every reused project.
+    Missing: SEC and Kaggle terms (sites not reachable from the agent).
 - [ ] T004: `scripts/snapshot.py`: at most 5 requests a second; refuses to run without
   `SEC_USER_AGENT`; writes the snapshot with acceptance times and `MANIFEST.json`.
 - [ ] T005: `study/companies.csv`: the 150, the split, the seed, and the list of training
   filers, reproducible from the snapshot.
-- [ ] T006: Name check before the first release (PyPI was free on 20 December).
+- [x] T006: Name check before the first release (PyPI was free on 20 December).
+  Status: 2026-12-21: docs/NAME_CHECK.md (PyPI, Hub, npm free). Trademark registers are
+    an owner check; repeat on release day.
 - [ ] T007: Free GPU path. Workflows `gpu-start.yml` and `gpu-collect.yml` push a Kaggle
   notebook that clones the repository at a commit, runs one script and returns its output
   (`kaggle kernels push` with the T4 accelerator, `status`, `output`, `quota`). Pilot:
@@ -46,19 +53,26 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 
 ## M1 Facts and checker
 
-- [ ] T101: `facts/sec.py`: `facts(cik, tags, as_of)`. Property test: no returned row was
+- [x] T101: `facts/sec.py`: `facts(cik, tags, as_of)`. Property test: no returned row was
   accepted after the as-of time.
-- [ ] T102: `facts/concepts.py` and a coverage table. Each metric resolves for at least 95%
+  Status: 2026-12-21: tests/test_facts.py, property test_no_row_after_as_of.
+- [~] T102: `facts/concepts.py` and a coverage table. Each metric resolves for at least 95%
   of the 150 companies over three years, or the gap is listed.
-- [ ] T103: `verify/claims.py`: `Claim` and `Verdict` models with basis, and their JSON schema.
-- [ ] T104: Tests first, merged before any body: at least 120 table cases (rounding, scale,
+  Status: 2026-12-21: concepts.py with fallbacks; scripts/coverage.py measures on a
+    snapshot. Needs the real snapshot (T004).
+- [x] T103: `verify/claims.py`: `Claim` and `Verdict` models with basis, and their JSON schema.
+  Status: 2026-12-21: tests/test_claims.py.
+- [x] T104: Tests first, merged before any body: at least 120 table cases (rounding, scale,
   fiscal year ends, fourth quarter, restated value, split, wrong period, sign, per share,
   percent, suspect fact, value of another fact) and properties: a fact written with 2 to
   5 significant digits
   verifies; a value moved beyond the tolerance is contradicted; a verdict does not change
   when filings after the as-of time are added.
-- [ ] T105: Bodies of `versions.py`, `match.py`, `derive.py`, `tolerance.py` (the last one
+  Status: 2026-12-21: 153 table cases and 3 properties, committed before the bodies
+    (c3a6ebd).
+- [x] T105: Bodies of `versions.py`, `match.py`, `derive.py`, `tolerance.py` (the last one
   only if H15 is not taken).
+  Status: 2026-12-21: all tests pass; H15 not taken, tolerance.py written by the agent.
 - [ ] T106: `verify/extract.py`: `from_figures` (no model) and `from_text` (model with a JSON
   schema, plus a number scan so that every number, also one written out in words, is in
   a claim or listed as unbound).

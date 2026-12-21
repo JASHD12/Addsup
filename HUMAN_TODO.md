@@ -16,8 +16,18 @@ the date.
   session and, later, as a repository secret for the snapshot workflow. T004 refuses to
   run without it.
 - H3, network part: the agent's session cannot reach `www.sec.gov`, `data.sec.gov`,
-  `arxiv.org`, `export.arxiv.org` or `aclanthology.org`. T001 needs arXiv and the ACL
-  Anthology to read papers in full; T003, T004, T005 and T008 need the SEC hosts.
+  `arxiv.org`, `export.arxiv.org`, `aclanthology.org`, `papers.ssrn.com` or `kaggle.com`.
+  T001 needs arXiv, the ACL Anthology and SSRN to finish reading (ten papers unread, see
+  `docs/RELATED_WORK.md`); T003 needs the SEC's and Kaggle's terms pages; T004, T005,
+  T008, T102 and T111 need the SEC hosts to build the real snapshot. Everything else is
+  built and tested offline meanwhile.
+- T003: read the SEC's terms of automated access and Kaggle's terms (or allow the hosts
+  above and the agent adds the quotes to `docs/DATA.md`).
+- T006: check the name "AddsUp" in the trademark registers (USPTO, EUIPO, India) before
+  the first release; the package registries are free (`docs/NAME_CHECK.md`).
+- T001 finding to decide on: the linker data set is not wholly new (HiFi-KPI links numbers
+  to label, period and unit). Study 2 is kept with a narrower claim (`docs/RELATED_WORK.md`,
+  finding 3); say if you want it dropped instead.
 - H3, Kaggle part: a Kaggle account with phone check, its API token stored as repository
   secrets `KAGGLE_USERNAME` and `KAGGLE_KEY`. T007 needs it.
 - H3, workflow approval: to let the agent start this repository's own workflows, write

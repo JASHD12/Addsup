@@ -220,7 +220,10 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
   Status: web/tests/site.test.mjs: 15 checks at 360 px and 1280 px, axe-core finds no
     serious or critical violations, offline reload works; CI job 'site'. Screenshots in
     docs/launch/screens/.
-- [ ] T411: The GitHub Action.
+- [x] T411: The GitHub Action.
+  Status: action/action.yml (composite; inputs reach the shell only through env) runs
+    src/addsup/action.py: job summary, ::error at the line of each contradicted number,
+    fail-on setting. tests/test_action.py; CI job 'action' runs it from the checkout.
 - [ ] T412: Optional: a live analyst (arm V6) on a ZeroGPU Space; recorded runs otherwise.
 - [ ] T413: The environment of B3 with unit tests. No training here.
 - [ ] T414: The agent skill.

@@ -83,3 +83,15 @@ jobs:
       - name: Browser and accessibility test (T410)
         working-directory: web/tests
         run: node site.test.mjs
+
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run the action from this checkout (T411)
+        uses: ./action
+        with:
+          files: tests/fixtures/action/*.md
+          version: local
+          fail-on: never

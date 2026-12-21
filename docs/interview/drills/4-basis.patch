@@ -1,0 +1,13 @@
+diff --git a/src/addsup/verify/match.py b/src/addsup/verify/match.py
+index 4b5e0fe..6a7f795 100644
+--- a/src/addsup/verify/match.py
++++ b/src/addsup/verify/match.py
+@@ -102,7 +102,7 @@ def pick(
+     consistent: list[Candidate], matches: list[Candidate], want: BasisRequest | None
+ ) -> tuple[Candidate | None, Candidate]:
+     """Return (matching candidate or None, target candidate for the report)."""
+-    target = consistent[0] if want is BasisRequest.FIRST_REPORTED else consistent[-1]
++    target = consistent[-1] if want is BasisRequest.FIRST_REPORTED else consistent[0]
+     if want is not None:
+         return (target if target in matches else None), target
+     if matches:

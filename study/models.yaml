@@ -1,0 +1,46 @@
+# T301: model candidates for Study 1. Open weights under Apache-2.0 or MIT, with tool
+# calling and a thinking switch, that a free GPU can serve with vLLM. Licence, revision
+# and parameter count read from the Hugging Face API on 2026-12-21 by the coding agent;
+# confirm each model card before the pilot (H5). Choice rule: study/model_choice.py.
+# Free GPU: Kaggle, two T4 (16 GB each, no bfloat16, no FP8), at most 30 hours a week.
+candidates:
+  - id: Qwen/Qwen3.5-4B
+    revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+    licence: apache-2.0
+    params_b: 4.66
+    dtype: float16
+    tensor_parallel: 1
+    thinking_switch: true
+  - id: Qwen/Qwen3.5-9B
+    revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+    licence: apache-2.0
+    params_b: 9.65
+    dtype: float16
+    tensor_parallel: 2
+    thinking_switch: true
+  - id: Qwen/Qwen3.5-27B-GPTQ-Int4
+    revision: 8f0c09f227ae570e79617c6d9172b59df9c16081
+    licence: apache-2.0
+    params_b: 27.78
+    dtype: float16
+    quantization: gptq
+    tensor_parallel: 2
+    thinking_switch: true
+  - id: Qwen/Qwen3.5-35B-A3B-GPTQ-Int4
+    revision: 3af5ca2972faf6de1fd6f4efc4d8d319ca751e8b
+    licence: apache-2.0
+    params_b: 35.95
+    active_params_b: 3
+    dtype: float16
+    quantization: gptq
+    tensor_parallel: 2
+    thinking_switch: true
+  - id: microsoft/Phi-4-mini-instruct
+    revision: cfbefacb99257ffa30c83adab238a50856ac3083
+    licence: mit
+    params_b: 3.84
+    dtype: float16
+    tensor_parallel: 1
+    thinking_switch: false
+# Seen and left out: Qwen4-35B-A3B and Qwen3.6/3.8 (FP8 or bfloat16 releases, too large
+# for two T4 without a quantized release); Ministral-8B-Instruct-2410 (licence "other").

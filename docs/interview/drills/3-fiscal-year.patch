@@ -1,0 +1,13 @@
+diff --git a/src/addsup/facts/periods.py b/src/addsup/facts/periods.py
+index 31d9c68..502d79f 100644
+--- a/src/addsup/facts/periods.py
++++ b/src/addsup/facts/periods.py
+@@ -77,7 +77,7 @@ def parse_period(text: str) -> PeriodSpec:
+ 
+ 
+ def heuristic_label(end: date) -> int:
+-    if end.month == 1 and end.day <= 7:
++    if end.month == 1:
+         return end.year - 1
+     return end.year
+ 

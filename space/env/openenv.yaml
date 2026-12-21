@@ -1,0 +1,19 @@
+spec_version: 1
+name: addsup
+version: 0.1.0
+type: space
+runtime: fastapi
+app: addsup.env.openenv_app:app
+port: 8000
+validation:
+  reward:
+    range: [-1.0, 1.0]
+  resources:
+    cpu: 2.0
+    memory_mb: 2048
+    episode_timeout_s: 120.0
+  capabilities:
+    verifier:
+      kind: reward_channel
+  types:
+    tags: [finance, tool-use, verification]

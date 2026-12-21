@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+# Snapshots are large and live outside git; their MANIFEST.json is committed.
+data/snapshot/**/*.json
+data/snapshot/**/*.parquet
+!data/snapshot/**/MANIFEST.json
+logs/
+.env
+data/dryrun/
+web/tests/node_modules/
+web/tests/out/

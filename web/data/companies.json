@@ -1,0 +1,21 @@
+{
+ "snapshot": "demo (invented companies, not official data)",
+ "note": "Invented demo companies, not real data.",
+ "companies": [
+  {
+   "ticker": "EXMP",
+   "name": "EXAMPLE CORP",
+   "cik": 1001
+  },
+  {
+   "ticker": "SMPL",
+   "name": "SAMPLE INDUSTRIES INC",
+   "cik": 1002
+  },
+  {
+   "ticker": "JANR",
+   "name": "JANUARY RETAIL CO",
+   "cik": 1003
+  }
+ ]
+}

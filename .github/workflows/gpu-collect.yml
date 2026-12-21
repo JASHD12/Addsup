@@ -1,0 +1,40 @@
+name: gpu-collect
+
+# Fetch the status and output of a Kaggle kernel started by gpu-start.yml (T007) and keep
+# them as a workflow artifact. The agent then adds a row to docs/GPU_LOG.md from
+# result.json with scripts/gpu_log.py.
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel:
+        description: "Kernel slug, e.g. addsup-smoke-1a2b3c4"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "kaggle>=2.2"
+      - name: Status, output and quota
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KERNEL: ${{ inputs.kernel }}
+        run: |
+          case "$KERNEL" in *[!a-z0-9-]*) echo "bad kernel slug"; exit 1;; esac
+          mkdir -p out
+          kaggle kernels status "$KAGGLE_USERNAME/$KERNEL" | tee out/status.txt
+          kaggle kernels output "$KAGGLE_USERNAME/$KERNEL" -p out || true
+          (kaggle quota 2>/dev/null || echo "quota command not available") | tee out/quota.txt
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ${{ inputs.kernel }}
+          path: out/

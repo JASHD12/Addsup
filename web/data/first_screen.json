@@ -1,0 +1,22 @@
+{
+ "source": "demo snapshot",
+ "note": "Invented demo companies, not real data.",
+ "company": "EXMP",
+ "label": "Diluted earnings per share, fiscal 2024",
+ "values": [
+  {
+   "value": "16.8",
+   "basis": "as first reported",
+   "form": "10-K",
+   "filed": "2024-03-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm"
+  },
+  {
+   "value": "1.68",
+   "basis": "after the ten-for-one split",
+   "form": "10-K",
+   "filed": "2025-02-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm"
+  }
+ ]
+}

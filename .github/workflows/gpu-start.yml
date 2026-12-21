@@ -1,0 +1,68 @@
+name: gpu-start
+
+# Push one Kaggle kernel that clones this repository at a commit and runs one task of
+# gpu/run.py on a free T4 (T007). Needs the repository secrets KAGGLE_USERNAME and
+# KAGGLE_KEY (owner item H3). Started by hand or by the agent once HUMAN_TODO.md approves.
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "gpu/run.py task (smoke, vllm-pilot, llamacpp-pilot)"
+        required: true
+        default: smoke
+      args:
+        description: 'JSON list of extra arguments, e.g. ["--model", "Qwen/Qwen3-4B-Instruct-2507"]'
+        required: false
+        default: "[]"
+      commit:
+        description: "Commit to run (default: this workflow's commit)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the Kaggle client
+        run: pip install "kaggle>=2.2"
+      - name: Fill in the kernel
+        env:
+          TASK: ${{ inputs.task }}
+          ARGS: ${{ inputs.args }}
+          COMMIT: ${{ inputs.commit || github.sha }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re
+          task, commit = os.environ["TASK"], os.environ["COMMIT"]
+          args = json.loads(os.environ["ARGS"] or "[]")
+          assert re.fullmatch(r"[a-z-]+", task), "bad task name"
+          assert re.fullmatch(r"[0-9a-f]{7,40}", commit), "bad commit"
+          out = pathlib.Path("build/kernel"); out.mkdir(parents=True)
+          src = pathlib.Path("gpu/kernel/kernel.py").read_text()
+          src = (src.replace("__REPO__", os.environ["GITHUB_REPOSITORY"])
+                    .replace("__COMMIT__", commit).replace("__TASK__", task)
+                    .replace('"__ARGS__"', repr(json.dumps(args))))
+          (out / "kernel.py").write_text(src)
+          meta = pathlib.Path("gpu/kernel/kernel-metadata.template.json").read_text()
+          slug = f"{task}-{commit[:7]}"
+          meta = meta.replace("__KAGGLE_USER__", os.environ["KAGGLE_USERNAME"]).replace("__SLUG__", slug)
+          (out / "kernel-metadata.json").write_text(meta)
+          print("kernel", slug)
+          PY
+      - name: Push to Kaggle (T4)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          kaggle kernels push -p build/kernel --accelerator NvidiaTeslaT4
+          kaggle kernels status "$KAGGLE_USERNAME/$(python -c "import json;print(json.load(open('build/kernel/kernel-metadata.json'))['id'].split('/')[1])")"

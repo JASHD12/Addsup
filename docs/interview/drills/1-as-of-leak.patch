@@ -1,0 +1,13 @@
+diff --git a/src/addsup/facts/model.py b/src/addsup/facts/model.py
+index 2fd8434..56ca5d9 100644
+--- a/src/addsup/facts/model.py
++++ b/src/addsup/facts/model.py
+@@ -100,7 +100,7 @@ class Filing(BaseModel):
+ 
+ 
+ def end_of_filing_day(filed: date) -> datetime:
+-    return datetime.combine(filed, time(23, 59, 59), tzinfo=EASTERN).astimezone(UTC)
++    return datetime.combine(filed, time(23, 59, 59), tzinfo=UTC)
+ 
+ 
+ def impute_acceptance(filed: date, api: datetime | None) -> datetime:

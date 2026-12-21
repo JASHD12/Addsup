@@ -1,0 +1,14 @@
+# Study 2 (M5): public models, pinned by revision (Hub API, 2026-12-21). Licences from the
+# model cards. The registration (study/prereg/study2.md) names these before the main run.
+encoders:
+  - id: jhu-clsp/ettin-encoder-68m
+    revision: ac19ae4bc51093b31c475665ac872a936d056cc2
+    licence: MIT
+    use: base of the bi-encoder and the cross-encoder
+  - id: jhu-clsp/ettin-encoder-17m
+    revision: 987607455c61e7a5bbc85f7758e0512ea6d0ae4c
+    licence: MIT
+    use: the public 17M encoder, against one of the same shape trained from scratch (T505)
+# Baselines 3 and 4 (a public embedding model and a public cross-encoder) are chosen in
+# the registration; their ids and revisions go here before the main run.
+baselines: []

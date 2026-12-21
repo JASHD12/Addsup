@@ -1,0 +1,1219 @@
+{
+ "ticker": "EXMP",
+ "name": "EXAMPLE CORP",
+ "cik": 1001,
+ "periods": {
+  "FY2023": {
+   "revenue": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "revenue",
+    "period": "FY2023",
+    "tag": "Revenues",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "21450000000",
+      "kind": "first",
+      "basis": "first_reported",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Revenues",
+       "unit": "USD",
+       "start": "2022-01-31",
+       "end": "2023-01-29",
+       "value": "21450000000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "revenue",
+       "period": "FY2023",
+       "basis": "first_reported"
+      },
+      "also_filed_in": []
+     },
+     {
+      "value": "20900000000",
+      "kind": "restatement",
+      "basis": "restated",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Revenues",
+       "unit": "USD",
+       "start": "2022-01-31",
+       "end": "2023-01-29",
+       "value": "20900000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "revenue",
+       "period": "FY2023",
+       "basis": "restated"
+      },
+      "also_filed_in": [
+       "0001001-25-000011"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "operating_income": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "operating_income",
+    "period": "FY2023",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "4100000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "OperatingIncomeLoss",
+       "unit": "USD",
+       "start": "2022-01-31",
+       "end": "2023-01-29",
+       "value": "4100000000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "operating_income",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001001-24-000012"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "net_income": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "net_income",
+    "period": "FY2023",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "3250000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "NetIncomeLoss",
+       "unit": "USD",
+       "start": "2022-01-31",
+       "end": "2023-01-29",
+       "value": "3250000000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "net_income",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001001-24-000012"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "eps_diluted": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "eps_diluted",
+    "period": "FY2023",
+    "tag": "EarningsPerShareDiluted",
+    "unit": "USD/shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "13.1",
+      "kind": "first",
+      "basis": "first_reported",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "start": "2022-01-31",
+       "end": "2023-01-29",
+       "value": "13.1",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "eps_diluted",
+       "period": "FY2023",
+       "basis": "first_reported"
+      },
+      "also_filed_in": [
+       "0001001-24-000012"
+      ]
+     },
+     {
+      "value": "1.31",
+      "kind": "split_adjustment",
+      "basis": "restated",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "start": "2022-01-31",
+       "end": "2023-01-29",
+       "value": "1.31",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "eps_diluted",
+       "period": "FY2023",
+       "basis": "restated"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "total_assets": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "total_assets",
+    "period": "FY2023",
+    "tag": "Assets",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "52000000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Assets",
+       "unit": "USD",
+       "start": null,
+       "end": "2023-01-29",
+       "value": "52000000000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "total_assets",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001001-24-000012"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "total_liabilities": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "total_liabilities",
+    "period": "FY2023",
+    "tag": "Liabilities",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "20000000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Liabilities",
+       "unit": "USD",
+       "start": null,
+       "end": "2023-01-29",
+       "value": "20000000000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "total_liabilities",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "shareholders_equity": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "shareholders_equity",
+    "period": "FY2023",
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "32000000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "StockholdersEquity",
+       "unit": "USD",
+       "start": null,
+       "end": "2023-01-29",
+       "value": "32000000000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "shareholders_equity",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_cash_flow": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "operating_cash_flow",
+    "period": "FY2023",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "5600000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "NetCashProvidedByUsedInOperatingActivities",
+       "unit": "USD",
+       "start": "2022-01-31",
+       "end": "2023-01-29",
+       "value": "5600000000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "operating_cash_flow",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "cash": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "cash",
+    "period": "FY2023",
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "9800000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "CashAndCashEquivalentsAtCarryingValue",
+       "unit": "USD",
+       "start": null,
+       "end": "2023-01-29",
+       "value": "9800000000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "cash",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "shares_outstanding": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "shares_outstanding",
+    "period": "FY2023",
+    "tag": "EntityCommonStockSharesOutstanding",
+    "unit": "shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "248500000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "EntityCommonStockSharesOutstanding",
+       "unit": "shares",
+       "start": null,
+       "end": "2023-02-24",
+       "value": "248500000",
+       "accn": "0001001-23-000010",
+       "form": "10-K",
+       "filed": "2023-03-03",
+       "accepted": "2023-03-04T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100123000010/0001001-23-000010-index.htm",
+       "metric": "shares_outstanding",
+       "period": "FY2023",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   }
+  },
+  "FY2024": {
+   "revenue": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "revenue",
+    "period": "FY2024",
+    "tag": "Revenues",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "27830000000",
+      "kind": "first",
+      "basis": "first_reported",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Revenues",
+       "unit": "USD",
+       "start": "2023-01-30",
+       "end": "2024-01-28",
+       "value": "27830000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "revenue",
+       "period": "FY2024",
+       "basis": "first_reported"
+      },
+      "also_filed_in": []
+     },
+     {
+      "value": "27200000000",
+      "kind": "restatement",
+      "basis": "restated",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Revenues",
+       "unit": "USD",
+       "start": "2023-01-30",
+       "end": "2024-01-28",
+       "value": "27200000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "revenue",
+       "period": "FY2024",
+       "basis": "restated"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_income": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "operating_income",
+    "period": "FY2024",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "5350000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "OperatingIncomeLoss",
+       "unit": "USD",
+       "start": "2023-01-30",
+       "end": "2024-01-28",
+       "value": "5350000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "operating_income",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001001-25-000011"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "net_income": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "net_income",
+    "period": "FY2024",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "4180000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "NetIncomeLoss",
+       "unit": "USD",
+       "start": "2023-01-30",
+       "end": "2024-01-28",
+       "value": "4180000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "net_income",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001001-25-000011"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "eps_diluted": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "eps_diluted",
+    "period": "FY2024",
+    "tag": "EarningsPerShareDiluted",
+    "unit": "USD/shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "16.8",
+      "kind": "first",
+      "basis": "first_reported",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "start": "2023-01-30",
+       "end": "2024-01-28",
+       "value": "16.8",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "eps_diluted",
+       "period": "FY2024",
+       "basis": "first_reported"
+      },
+      "also_filed_in": []
+     },
+     {
+      "value": "1.68",
+      "kind": "split_adjustment",
+      "basis": "restated",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "start": "2023-01-30",
+       "end": "2024-01-28",
+       "value": "1.68",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "eps_diluted",
+       "period": "FY2024",
+       "basis": "restated"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "total_assets": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "total_assets",
+    "period": "FY2024",
+    "tag": "Assets",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "61000000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Assets",
+       "unit": "USD",
+       "start": null,
+       "end": "2024-01-28",
+       "value": "61000000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "total_assets",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001001-25-000011"
+      ]
+     }
+    ],
+    "message": null
+   },
+   "total_liabilities": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "total_liabilities",
+    "period": "FY2024",
+    "tag": "Liabilities",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "23500000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Liabilities",
+       "unit": "USD",
+       "start": null,
+       "end": "2024-01-28",
+       "value": "23500000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "total_liabilities",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "shareholders_equity": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "shareholders_equity",
+    "period": "FY2024",
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "37500000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "StockholdersEquity",
+       "unit": "USD",
+       "start": null,
+       "end": "2024-01-28",
+       "value": "37500000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "shareholders_equity",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_cash_flow": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "operating_cash_flow",
+    "period": "FY2024",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "6900000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "NetCashProvidedByUsedInOperatingActivities",
+       "unit": "USD",
+       "start": "2023-01-30",
+       "end": "2024-01-28",
+       "value": "6900000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "operating_cash_flow",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "cash": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "cash",
+    "period": "FY2024",
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "11200000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "CashAndCashEquivalentsAtCarryingValue",
+       "unit": "USD",
+       "start": null,
+       "end": "2024-01-28",
+       "value": "11200000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "cash",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": [
+       "0001001-24-000030"
+      ]
+     },
+     {
+      "value": "11200000",
+      "kind": "restatement",
+      "basis": "suspect",
+      "suspect": true,
+      "fact": {
+       "cik": 1001,
+       "tag": "CashAndCashEquivalentsAtCarryingValue",
+       "unit": "USD",
+       "start": null,
+       "end": "2024-01-28",
+       "value": "11200000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "cash",
+       "period": "FY2024",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "shares_outstanding": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "shares_outstanding",
+    "period": "FY2024",
+    "tag": "CommonStockSharesOutstanding",
+    "unit": "shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "249000000",
+      "kind": "first",
+      "basis": "first_reported",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "CommonStockSharesOutstanding",
+       "unit": "shares",
+       "start": null,
+       "end": "2024-01-28",
+       "value": "249000000",
+       "accn": "0001001-24-000012",
+       "form": "10-K",
+       "filed": "2024-03-01",
+       "accepted": "2024-03-02T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100124000012/0001001-24-000012-index.htm",
+       "metric": "shares_outstanding",
+       "period": "FY2024",
+       "basis": "first_reported"
+      },
+      "also_filed_in": []
+     },
+     {
+      "value": "2490000000",
+      "kind": "split_adjustment",
+      "basis": "restated",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "CommonStockSharesOutstanding",
+       "unit": "shares",
+       "start": null,
+       "end": "2024-01-28",
+       "value": "2490000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "shares_outstanding",
+       "period": "FY2024",
+       "basis": "restated"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   }
+  },
+  "FY2025": {
+   "revenue": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "revenue",
+    "period": "FY2025",
+    "tag": "Revenues",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "33120000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Revenues",
+       "unit": "USD",
+       "start": "2024-01-29",
+       "end": "2025-01-26",
+       "value": "33120000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "revenue",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_income": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "operating_income",
+    "period": "FY2025",
+    "tag": "OperatingIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "6300000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "OperatingIncomeLoss",
+       "unit": "USD",
+       "start": "2024-01-29",
+       "end": "2025-01-26",
+       "value": "6300000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "operating_income",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "net_income": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "net_income",
+    "period": "FY2025",
+    "tag": "NetIncomeLoss",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "5000000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "NetIncomeLoss",
+       "unit": "USD",
+       "start": "2024-01-29",
+       "end": "2025-01-26",
+       "value": "5000000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "net_income",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "eps_diluted": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "eps_diluted",
+    "period": "FY2025",
+    "tag": "EarningsPerShareDiluted",
+    "unit": "USD/shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "2.01",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "EarningsPerShareDiluted",
+       "unit": "USD/shares",
+       "start": "2024-01-29",
+       "end": "2025-01-26",
+       "value": "2.01",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "eps_diluted",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "total_assets": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "total_assets",
+    "period": "FY2025",
+    "tag": "Assets",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "70000000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Assets",
+       "unit": "USD",
+       "start": null,
+       "end": "2025-01-26",
+       "value": "70000000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "total_assets",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "total_liabilities": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "total_liabilities",
+    "period": "FY2025",
+    "tag": "Liabilities",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "26000000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "Liabilities",
+       "unit": "USD",
+       "start": null,
+       "end": "2025-01-26",
+       "value": "26000000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "total_liabilities",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "shareholders_equity": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "shareholders_equity",
+    "period": "FY2025",
+    "tag": "StockholdersEquity",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "44000000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "StockholdersEquity",
+       "unit": "USD",
+       "start": null,
+       "end": "2025-01-26",
+       "value": "44000000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "shareholders_equity",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "operating_cash_flow": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "operating_cash_flow",
+    "period": "FY2025",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "8100000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "NetCashProvidedByUsedInOperatingActivities",
+       "unit": "USD",
+       "start": "2024-01-29",
+       "end": "2025-01-26",
+       "value": "8100000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "operating_cash_flow",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "cash": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "cash",
+    "period": "FY2025",
+    "tag": "CashAndCashEquivalentsAtCarryingValue",
+    "unit": "USD",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "13400000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "CashAndCashEquivalentsAtCarryingValue",
+       "unit": "USD",
+       "start": null,
+       "end": "2025-01-26",
+       "value": "13400000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "cash",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   },
+   "shares_outstanding": {
+    "company": "EXMP",
+    "cik": 1001,
+    "metric": "shares_outstanding",
+    "period": "FY2025",
+    "tag": "CommonStockSharesOutstanding",
+    "unit": "shares",
+    "as_of": null,
+    "versions": [
+     {
+      "value": "2500000000",
+      "kind": "first",
+      "basis": "only_version",
+      "suspect": false,
+      "fact": {
+       "cik": 1001,
+       "tag": "CommonStockSharesOutstanding",
+       "unit": "shares",
+       "start": null,
+       "end": "2025-01-26",
+       "value": "2500000000",
+       "accn": "0001001-25-000011",
+       "form": "10-K",
+       "filed": "2025-02-28",
+       "accepted": "2025-03-01T04:59:59+00:00",
+       "url": "https://www.sec.gov/Archives/edgar/data/1001/000100125000011/0001001-25-000011-index.htm",
+       "metric": "shares_outstanding",
+       "period": "FY2025",
+       "basis": "only_version"
+      },
+      "also_filed_in": []
+     }
+    ],
+    "message": null
+   }
+  }
+ }
+}

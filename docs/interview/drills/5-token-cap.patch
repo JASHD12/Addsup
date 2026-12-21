@@ -1,0 +1,14 @@
+diff --git a/src/addsup/analyst/budget.py b/src/addsup/analyst/budget.py
+index 0dc90bc..d3c88b3 100644
+--- a/src/addsup/analyst/budget.py
++++ b/src/addsup/analyst/budget.py
+@@ -71,7 +71,8 @@ class MeteredModel:
+         cap = room if params.max_tokens is None else min(room, params.max_tokens)
+         out = self.inner.complete(messages, tools, params.model_copy(update={"max_tokens": cap}))
+         used = out.usage.total or (prompt + approx_tokens(messages_text([out.message])))
+-        self.budget.charge(used)
++        if not out.cached:
++            self.budget.charge(used)
+         return out
+ 
+ 

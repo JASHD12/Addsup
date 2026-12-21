@@ -1,0 +1,62 @@
+name: AddsUp check
+description: >-
+  Check the company figures written in Markdown files against what the companies filed with
+  the SEC (XBRL, pinned snapshot). Writes a summary; failing the build is a setting.
+branding:
+  icon: check-square
+  color: green
+inputs:
+  files:
+    description: Glob patterns of Markdown files, separated by spaces.
+    default: "**/*.md"
+  snapshot:
+    description: >-
+      Directory of a pinned facts snapshot in the repository, or "demo" for the invented
+      demo companies. The action never fetches from the SEC.
+    default: demo
+  company:
+    description: Default company for files that name none (ticker or CIK).
+    default: ""
+  period:
+    description: Default period, e.g. FY2024.
+    default: ""
+  as-of:
+    description: Only filings accepted by then (date or ISO time).
+    default: ""
+  fail-on:
+    description: never, contradicted, or not-checkable.
+    default: never
+  version:
+    description: The addsup package version to install (pip specifier), or "local".
+    default: "addsup"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+    - name: Install AddsUp
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        if [ "$VERSION" = "local" ]; then
+          python -m pip install --quiet "${GITHUB_ACTION_PATH}/.."
+        else
+          python -m pip install --quiet "$VERSION"
+        fi
+    - name: Check figures
+      shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        SNAPSHOT: ${{ inputs.snapshot }}
+        COMPANY: ${{ inputs.company }}
+        PERIOD: ${{ inputs.period }}
+        AS_OF: ${{ inputs.as-of }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        args=(--files "$FILES" --snapshot "$SNAPSHOT" --fail-on "$FAIL_ON")
+        [ -n "$COMPANY" ] && args+=(--company "$COMPANY")
+        [ -n "$PERIOD" ] && args+=(--period "$PERIOD")
+        [ -n "$AS_OF" ] && args+=(--as-of "$AS_OF")
+        python -m addsup.action "${args[@]}"

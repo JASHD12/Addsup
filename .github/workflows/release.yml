@@ -1,0 +1,58 @@
+name: release
+
+# T405: build, test and publish the package to PyPI with trusted publishing (no stored
+# token). Runs when the owner pushes a tag vX.Y.Z; the PyPI project's trusted publisher
+# and the "pypi" environment are set up by the owner (HUMAN_TODO H5).
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - name: Tag matches the version
+        run: |
+          v=$(python3 -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME, version $v"; exit 1; }
+      - name: Checks
+        run: |
+          uv sync --locked
+          uv run ruff check .
+          uv run mypy
+          uv run pytest -q
+      - name: Build
+        run: uv build
+      - name: Smoke test of the wheel in a clean environment
+        run: |
+          uv venv /tmp/smoke
+          uv pip install --python /tmp/smoke dist/*.whl
+          /tmp/smoke/bin/addsup --version
+          /tmp/smoke/bin/addsup history EXMP eps_diluted FY2024 --snapshot demo
+      - name: Licences of the runtime dependencies
+        run: uv run python scripts/licences.py --python /tmp/smoke/bin/python
+      - uses: actions/upload-artifact@v5
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

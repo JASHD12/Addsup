@@ -1,0 +1,14 @@
+diff --git a/src/addsup/verify/tolerance.py b/src/addsup/verify/tolerance.py
+index 2ebb94a..5ba1c27 100644
+--- a/src/addsup/verify/tolerance.py
++++ b/src/addsup/verify/tolerance.py
+@@ -32,8 +32,7 @@ def last_digit_unit(written: str) -> Decimal:
+     digits = text.lstrip("0") or "0"
+     if digits == "0":
+         return Decimal(1)
+-    zeros = len(digits) - len(digits.rstrip("0"))
+-    return Decimal(1).scaleb(zeros)
++    return Decimal(1)
+ 
+ 
+ def level_tolerance(written: str, scale: Decimal, fact: Decimal) -> Decimal:

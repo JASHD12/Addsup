@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.jashd12/addsup",
+  "title": "AddsUp",
+  "description": "Checks numbers about US listed companies against their SEC XBRL filings. Read-only.",
+  "repository": {
+    "url": "https://github.com/JASHD12/Addsup",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "addsup",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ADDSUP_SNAPSHOT",
+          "description": "Path to a snapshot directory, or 'demo' for the invented demo companies",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

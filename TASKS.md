@@ -117,20 +117,34 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 
 ## M2 Analyst arms
 
-- [ ] T201: `analyst/gateway.py` and `budget.py`: one model protocol with two adapters
+- [x] T201: `analyst/gateway.py` and `budget.py`: one model protocol with two adapters
   (Inspect, OpenAI-compatible endpoint), token cap per answer, content-addressed cache,
   fake model.
-- [ ] T202: `analyst/tools.py`: the four tools.
-- [ ] T203: Arms V0 and V1 with the thinking switch (V1T).
-- [ ] T204: Arm V2.
-- [ ] T205: Arm V3.
-- [ ] T206: Arm V4.
-- [ ] T207: Arm VS.
-- [ ] T208: Arms V5 and V5P.
-- [ ] T209: Arm V6 with its renderer and grammar.
-- [ ] T210: Traces as JSONL with OpenTelemetry attributes, and a page for one answer.
-- [ ] T211: `study/tasks.py`: Inspect tasks, arms as solvers, the checker as scorer; logs
+  Status: src/addsup/analyst/gateway.py (OpenAI-compatible and Inspect adapters),
+    budget.py (cap, cache), fake.py; tests/test_analyst.py.
+- [x] T202: `analyst/tools.py`: the four tools.
+  Status: src/addsup/analyst/tools.py; as-of and calc tests in tests/test_analyst.py.
+- [x] T203: Arms V0 and V1 with the thinking switch (V1T).
+  Status: arms/single.py; V1T dropped when the model has no switch (test).
+- [x] T204: Arm V2.
+  Status: arms/team.py (v2).
+- [x] T205: Arm V3.
+  Status: arms/team.py (v3).
+- [x] T206: Arm V4.
+  Status: arms/review.py (v4).
+- [x] T207: Arm VS.
+  Status: arms/vote.py; majority test.
+- [x] T208: Arms V5 and V5P.
+  Status: arms/review.py (v5, v5p); revision and derangement tests.
+- [x] T209: Arm V6 with its renderer and grammar.
+  Status: arms/v6.py: renderer, GBNF grammar over fetched row ids, digit rule; wrong-
+    reference test.
+- [x] T210: Traces as JSONL with OpenTelemetry attributes, and a page for one answer.
+  Status: analyst/trace.py: gen_ai.* attributes, JSONL, render_page; test.
+- [x] T211: `study/tasks.py`: Inspect tasks, arms as solvers, the checker as scorer; logs
   open with `inspect view`.
+  Status: study/tasks.py (Inspect, addsup/fake provider) and study/runner.py; every arm
+    finishes offline and the cap test passes.
 - Done for M2 when all arms finish offline with the fake model and a test shows the cap
   stopping a run.
 
@@ -138,7 +152,9 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 
 - [ ] T301: Model candidates, the choice rule and free GPU hours per arm; a cost table for the
   optional hosted replication (H4, H5).
-- [ ] T302: `study/questions.yaml`.
+- [~] T302: `study/questions.yaml`.
+  Status: Code done: study/questions.py builds and reads questions.yaml; the file itself
+    waits for the snapshot and companies.csv.
 - [ ] T303: Pilot on the 20 development companies: fixes the cap, applies the floor rule,
   fixes the number of test companies by the size rule.
 - [ ] T304: Instrument gate: T108, T110, T111 and the labels of H8.

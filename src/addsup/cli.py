@@ -68,11 +68,26 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("study", help="study runs (from the repository)")
     p.add_argument("action", choices=["run"])
     p.add_argument("--dev", action="store_true", help="development companies only")
-    p.add_argument("--model", default="fake")
+    p.add_argument(
+        "--model",
+        default="fake",
+        help="fake, or openai:<base_url>:<model>[@revision] for a served model",
+    )
     p.add_argument("--arms", default="all")
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--snapshot", default="demo")
-    p.add_argument("--records", type=Path, default=Path("study/records"))
+    p.add_argument("--questions", type=Path, default=None, help="questions.yaml or JSONL")
+    p.add_argument("--cap", type=int, default=12_000, help="token cap per answer")
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--votes", type=int, default=5)
+    p.add_argument("--repeat-share", type=float, default=0.0, help="share of items run twice")
+    p.add_argument(
+        "--records",
+        type=Path,
+        default=None,
+        help="record root (default: study/records; data/dryrun/records for the fake model)",
+    )
+    p.add_argument("--cache", type=Path, default=None, help="content-addressed cache dir")
     return parser
 
 
@@ -90,6 +105,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.print_help()
         return 0
     if args.command == "study":
+        if Path("study/runner.py").is_file() and "" not in sys.path:
+            sys.path.insert(0, str(Path.cwd()))
         try:
             from study.runner import run_from_cli
         except ImportError:

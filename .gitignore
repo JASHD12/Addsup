@@ -16,3 +16,4 @@ data/snapshot/**/*.parquet
 !data/snapshot/**/MANIFEST.json
 logs/
 .env
+data/dryrun/

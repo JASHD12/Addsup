@@ -220,8 +220,14 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
     'pypi'); README 'Start in 60 seconds' with the mcp-name line; scripts/licences.py.
     tests/test_release.py runs the README commands. Waiting: PyPI project and trusted
     publisher (H9).
-- [ ] T406: Hub: data set with records, labels, traces and an evaluation results file; model
+- [~] T406: Hub: data set with records, labels, traces and an evaluation results file; model
   and Space cards; publishing from CI without stored keys.
+  Status: scripts/hub_bundle.py (data set from study/records with chain check, never
+    dry-run records; labels; eval_results in the Hub's .eval_results format; model
+    bundle with card and results from one record), hub/ cards, .github/workflows/hub.yml
+    with OIDC trusted publishing (HF_OIDC_RESOURCE, huggingface_hub 2.8).
+    tests/test_hub.py. Waiting: Hub repositories and trusted publisher (H9), and records
+    to publish.
 - [ ] T407: `docs/HOW_THIS_WAS_BUILT.md`.
 - [ ] T408: Launch pack for H11: a facts sheet in which every number names its record, three
   screenshots, a 90-second demo script, answers to ten likely questions.

@@ -1,0 +1,42 @@
+name: hub
+
+# T406: publish the study records to the Hub data set, with no stored key: the job's
+# GitHub OIDC token is exchanged for a short-lived Hub token scoped to one repository
+# (huggingface_hub "Trusted Publishers", HF_OIDC_RESOURCE). The owner creates the data set,
+# adds this repository and workflow as its trusted publisher, and starts the workflow by
+# hand (HUMAN_TODO H9). The Spaces and the model are published the same way, later.
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "dataset"
+        required: true
+        default: dataset
+
+permissions:
+  contents: read
+
+jobs:
+  dataset:
+    if: inputs.what == 'dataset'
+    runs-on: ubuntu-latest
+    environment: hub
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      HF_OIDC_RESOURCE: datasets/jashd12/addsup-records
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - name: Bundle (checks the record chain; refuses dry-run records)
+        run: |
+          uv sync --locked
+          uv run python -m scripts.hub_bundle dataset --out dist/hub/dataset
+      - name: Upload
+        run: |
+          uvx --from "huggingface_hub>=2.8" hf upload jashd12/addsup-records dist/hub/dataset . \
+            --repo-type dataset --commit-message "Records at ${GITHUB_SHA}"

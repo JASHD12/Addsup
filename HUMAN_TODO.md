@@ -18,8 +18,10 @@ the date.
   fields against the registry's current documentation (the agent could not reach it), and
   publish with your own GitHub login (`mcp-publisher login github`).
 - H9, Hub (T402, T406, T413): Space for the API and site (`space/`), Space for the
-  environment (`space/env/`), and the data set and model repositories. Nothing is pushed
-  to the Hub by the agent.
+  environment (`space/env/`), and the data set `jashd12/addsup-records` and the model
+  repository. For keyless publishing (T406), add `jashd12/addsup`, workflow `hub.yml`, as
+  the data set's trusted publisher on the Hub, and create the repository environment
+  `hub`. Nothing is pushed to the Hub by the agent.
 - Reuse of forecast-arena and datapilot (plan B4): this session's GitHub access covers
   only `jashd12/addsup`, so the agent could not read them. Add them to the session if the
   reuse should happen; otherwise the parts were written fresh.

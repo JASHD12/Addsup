@@ -16,9 +16,15 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+compare = [
+    { name = "crossfoot" },
+    { name = "numaudit" },
+]
 dev = [
+    { name = "crossfoot" },
     { name = "hypothesis" },
     { name = "mypy" },
+    { name = "numaudit" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -30,9 +36,15 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+compare = [
+    { name = "crossfoot", specifier = "==0.1.0" },
+    { name = "numaudit", specifier = "==0.1.0" },
+]
 dev = [
+    { name = "crossfoot", specifier = "==0.1.0" },
     { name = "hypothesis", specifier = ">=6.120" },
     { name = "mypy", specifier = ">=1.13" },
+    { name = "numaudit", specifier = "==0.1.0" },
     { name = "pytest", specifier = ">=8.3" },
     { name = "ruff", specifier = ">=0.8" },
 ]
@@ -139,6 +151,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
+]
+
+[[package]]
+name = "crossfoot"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f7/91/e0dc1182ef84411682fdf594d9aa24182f7cd7aea547ed69720b388019ad/crossfoot-0.1.0.tar.gz", hash = "sha256:b0382a8b961eb57c6cd0bfb31b95d0e58ecb57c69b6eabe50122621076df4777", size = 42320, upload-time = "2026-11-15T17:48:30.59Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/bc/03f68a14e0f563c789dd678a610bccb1999d47ed0df37817e808c4f977d1/crossfoot-0.1.0-py3-none-any.whl", hash = "sha256:5eb92dac7a1563ba15008535fb059af2eb4a4bf7b363502c2abf241f52ebc210", size = 32574, upload-time = "2026-11-15T17:48:29.442Z" },
 ]
 
 [[package]]
@@ -442,6 +463,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d0/6f/43edf3be2748d0e40974a5ee046a8bb4c9961a4bdd3e7d5c6dcbf32d1af6/mypy_extensions-1.2.0.tar.gz", hash = "sha256:c6e275a07f1c2fc096b62940452d0eaa3f3af7de45d704787866240a7c6d5a51", size = 6566, upload-time = "2026-11-03T16:26:33.692Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b5/99/7b1adac7e97ce7bbda34792dc6e9b2f5cc5cffd1875883f78a818b2a2687/mypy_extensions-1.2.0-py3-none-any.whl", hash = "sha256:993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768", size = 5114, upload-time = "2026-11-03T16:26:32.731Z" },
+]
+
+[[package]]
+name = "numaudit"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1e/b7/ee19848de8d0923019282a58de4ff27f3517b3baad9663e6909ee436e669/numaudit-0.1.0.tar.gz", hash = "sha256:5d96e9f1cf53af48b90142161db24d459d9205490ae48d3ea2c0938ac121095b", size = 12689, upload-time = "2026-09-30T16:03:08.009Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e2/38/52042ab2d3c6c299f1111efa8dd84fcd6f0851e391564d896753c6cf3fd6/numaudit-0.1.0-py3-none-any.whl", hash = "sha256:c71ecd0479608e30e7a4351d5eca86f451c7a6bf225cce8015026ad090dc57a4", size = 10631, upload-time = "2026-09-30T16:03:06.856Z" },
 ]
 
 [[package]]

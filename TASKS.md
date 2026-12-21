@@ -94,16 +94,22 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
   Status: 2026-12-21: verify/report.py (text, markdown, JSON) and the CLI: facts,
     history, verify, verify-claims, link; tests/test_cli.py on the demo data. study run
     arrives with T211.
-- [ ] T108: `study/seeded/`: 1,000 sentences built from facts, half changed in six known ways
+- [~] T108: `study/seeded/`: 1,000 sentences built from facts, half changed in six known ways
   (digit, scale, period, company, basis, sign). Detection and false-alarm rates with
   intervals for our checker, `crossfoot`, `numaudit` and the open model as a judge.
-- [ ] T109: Labelling sheet for H8, the checker's verdict hidden until the owner has marked.
+  Status: Code done: study/seeded.py, scripts/seeded.py, adapters for crossfoot and
+    numaudit; tests/test_instrument.py. Real run waits for the snapshot (H2/network).
+- [~] T109: Labelling sheet for H8, the checker's verdict hidden until the owner has marked.
+  Status: Code done: study/labels.py makes sealed sheets and reveals with the Wilson
+    gate; labelling waits for the owner (H8).
 - [ ] T110: `referee/`: written in a separate session from `docs/DESIGN.md` only, on the
   SEC's quarterly statement files; a CI test forbids imports between the two; an
   agreement report on every study claim.
-- [ ] T111: Outside checks of the fact layer: agreement with `edgar-pit` on 1,000 random
+- [~] T111: Outside checks of the fact layer: agreement with `edgar-pit` on 1,000 random
   queries (company, metric, period, as-of), and with the answer key of Filing-Evidence
   where companies and metrics overlap.
+  Status: Code done: study/outside.py compares with edgar-pit exports and Filing-
+    Evidence; runs wait for those files and the snapshot.
 
 ## M2 Analyst arms
 

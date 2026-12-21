@@ -146,12 +146,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             report = service.verify_text(text, args.company, args.period, as_of, basis=basis)
         elif args.command == "verify-claims":
             raw = sys.stdin.read() if str(args.file) == "-" else args.file.read_text()
-            loaded = json.loads(raw)
-            items: list[dict[str, Any]] = (
-                loaded.get("claims", loaded.get("figures", []))
-                if isinstance(loaded, dict)
-                else loaded
-            )
+            loaded: Any = json.loads(raw)
+            if isinstance(loaded, dict):
+                loaded = loaded.get("claims", loaded.get("figures", []))
+            items: list[dict[str, Any]] = list(loaded or [])
             basis = BasisRequest(args.basis) if args.basis else None
             if items and "kind" not in items[0] and "unit" not in items[0]:
                 report = service.verify_figures(items, args.company, args.period, as_of)

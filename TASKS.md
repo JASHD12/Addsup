@@ -32,24 +32,35 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
   terms allow, each with a quoted sentence, a link and the date read.
   Status: 2026-12-21: docs/DATA.md has quotes for the Hub and every reused project.
     Missing: SEC and Kaggle terms (sites not reachable from the agent).
-- [ ] T004: `scripts/snapshot.py`: at most 5 requests a second; refuses to run without
+- [~] T004: `scripts/snapshot.py`: at most 5 requests a second; refuses to run without
   `SEC_USER_AGENT`; writes the snapshot with acceptance times and `MANIFEST.json`.
-- [ ] T005: `study/companies.csv`: the 150, the split, the seed, and the list of training
+  Status: 2026-12-21: scripts/snapshot.py and addsup.facts.fetch, tested offline
+    (tests/test_snapshot_fetch.py: refusal without SEC_USER_AGENT, rate, manifest,
+    retries). Not yet run: needs SEC hosts and H2.
+- [~] T005: `study/companies.csv`: the 150, the split, the seed, and the list of training
   filers, reproducible from the snapshot.
+  Status: 2026-12-21: study/select_companies.py and scripts/select_companies.py, tested
+    on fixtures. study/companies.csv waits for the snapshot.
 - [x] T006: Name check before the first release (PyPI was free on 20 December).
   Status: 2026-12-21: docs/NAME_CHECK.md (PyPI, Hub, npm free). Trademark registers are
     an owner check; repeat on release day.
-- [ ] T007: Free GPU path. Workflows `gpu-start.yml` and `gpu-collect.yml` push a Kaggle
+- [~] T007: Free GPU path. Workflows `gpu-start.yml` and `gpu-collect.yml` push a Kaggle
   notebook that clones the repository at a commit, runs one script and returns its output
   (`kaggle kernels push` with the T4 accelerator, `status`, `output`, `quota`). Pilot:
   serve the candidate model with current vLLM on one T4 (`--dtype=half`), 1 and 8
   parallel requests. Fallbacks in order: vLLM 0.32.0 with its CUDA 12 wheels; the
   llama.cpp server; Colab by its command line; stop and ask. Done when `docs/GPU_LOG.md`
   holds the card, driver, versions, tokens per second and the quota used.
-- [ ] T008: Count, for the 150 companies and ten metrics, the facts with more than one filed
+  Status: 2026-12-21: gpu-start.yml, gpu-collect.yml, gpu/run.py (smoke, vllm-pilot),
+    scripts/gpu_log.py. Not run: needs the Kaggle token (H3) and the owner's approval to
+    start workflows.
+- [~] T008: Count, for the 150 companies and ten metrics, the facts with more than one filed
   version, by kind; the share of verdicts that would flip between first and last filed;
   the 20 clearest examples. It picks the first-screen example and decides whether the
   restated stratum is confirmatory.
+  Status: 2026-12-21: study/restatements.py and scripts/count_restatements.py (record +
+    docs/RESTATEMENTS.md), tested on fixtures. Waits for the snapshot; the first-screen
+    example is confirmed then.
 
 ## M1 Facts and checker
 

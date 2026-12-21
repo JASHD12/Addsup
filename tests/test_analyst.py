@@ -126,6 +126,15 @@ def test_metered_model_shrinks_max_tokens() -> None:
         m.complete([Message(role="user", content="x")], [], Params())
 
 
+def test_cache_hits_are_charged_to_the_cap(tmp_path: Path) -> None:
+    msgs = [Message(role="user", content="hello " * 20)]
+    fresh, hit = Budget(cap=10_000), Budget(cap=10_000)
+    first = MeteredModel(CachedModel(FakeModel(), tmp_path), fresh).complete(msgs, [], Params())
+    again = MeteredModel(CachedModel(FakeModel(), tmp_path), hit).complete(msgs, [], Params())
+    assert not first.cached and again.cached
+    assert hit.spent == fresh.spent > 0
+
+
 def test_cache_hits_and_keys(tmp_path: Path) -> None:
     inner = FakeModel()
     cached = CachedModel(inner, tmp_path)

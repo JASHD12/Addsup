@@ -1,0 +1,43 @@
+# T409: five repair drills. Each patch plants one fault; the listed tests fail with it and
+# pass without it (tests/test_drills.py keeps this true as the code changes).
+# Symptoms are written as a user would report them; the fault is not named here.
+- id: 1
+  name: as-of leak
+  patch: 1-as-of-leak.patch
+  symptom: >-
+    A back-test with --as-of 2023-03-03 shows a figure from a 10-K that the SEC accepted
+    on the evening of 3 March in New York.
+  tests:
+    - tests/test_facts.py::test_acceptance_is_imputed_conservatively
+- id: 2
+  name: tolerance
+  patch: 2-tolerance.patch
+  symptom: >-
+    "Revenue was 27 billion dollars" is marked contradicted although the filed value is
+    27,200 million.
+  tests:
+    - tests/test_matching_properties.py::test_written_with_2_to_5_significant_digits_verifies
+- id: 3
+  name: fiscal year
+  patch: 3-fiscal-year.patch
+  symptom: >-
+    For a company whose year ends in the last week of January and which has no 10-K in the
+    snapshot, FY2024 shows the figures of the year that ended in January 2025.
+  tests:
+    - tests/test_facts.py::test_heuristic_label_for_early_january
+- id: 4
+  name: basis
+  patch: 4-basis.patch
+  symptom: >-
+    Asked for the figure "as first reported", the checker compares with the restated value,
+    and the other way round.
+  tests:
+    - tests/test_instrument.py::test_seeded_set
+- id: 5
+  name: token cap
+  patch: 5-token-cap.patch
+  symptom: >-
+    A study run resumed from the cache lets some arms spend more than the 12,000-token cap
+    per answer.
+  tests:
+    - tests/test_analyst.py::test_cache_hits_are_charged_to_the_cap

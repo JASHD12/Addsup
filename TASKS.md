@@ -231,8 +231,13 @@ closed until launch (rule 12): new ideas go to `docs/IDEAS.md`.
 - [ ] T407: `docs/HOW_THIS_WAS_BUILT.md`.
 - [ ] T408: Launch pack for H11: a facts sheet in which every number names its record, three
   screenshots, a 90-second demo script, answers to ten likely questions.
-- [ ] T409: `docs/interview/` and five repair drills: five branches, each with one planted
+- [x] T409: `docs/interview/` and five repair drills: five branches, each with one planted
   fault (as-of leak, tolerance, fiscal year, basis, token cap) and a failing test.
+  Status: docs/interview/ (README, WALKTHROUGH of claims, tolerance, resolve, match;
+    WHITEBOARD) and five drills as patch files with scripts/drill.py;
+    tests/test_drills.py applies each patch to a copy and checks that its tests fail.
+    Drill 5 found that no test checked cache hits against the cap; tests/test_analyst.py
+    now does. Patch files, not branches, so they track the code.
 - [x] T410: Browser test with Playwright and an accessibility pass.
   Status: web/tests/site.test.mjs: 15 checks at 360 px and 1280 px, axe-core finds no
     serious or critical violations, offline reload works; CI job 'site'. Screenshots in
